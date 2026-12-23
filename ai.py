@@ -79,13 +79,26 @@ def run_sql(df, sql):
     con.register("sales", df)
     return con.execute(sql).df().round(2)
 
+def _rules(df):
+    if REQUIRED.issubset(df.columns):
+        return ("Table sales has one row per order item. Sales means SUM(price). "
+                "Exclude order_status canceled and unavailable unless the question "
+                "says otherwise. Count orders with COUNT(DISTINCT order_id). "
+                "order_date is text like 2017-09-13; use CAST(order_date AS DATE) "
+                "for date logic.")
+    return ("Use only the columns listed. Columns holding dates as text can be "
+            "converted with TRY_CAST(column AS DATE). Wrap column names that "
+            "contain spaces or symbols in double quotes.")
+
 def _answer(df, question, explain, sql=None):
     if sql is None:
         sql = ask_gemini(f"""Write one DuckDB SELECT query for this question.
 Table: sales
 Columns:
 {df.dtypes.to_string()}
-Sales means SUM(price). Exclude order_status canceled and unavailable.
+Example rows:
+{df.head(3).to_csv(index=False)}
+Rules: {_rules(df)}
 Return only the SQL.
 Question: {question}""")
         sql = sql.replace("```sql", "").replace("```", "").strip()
