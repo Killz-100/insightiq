@@ -24,8 +24,9 @@ sales["category"] = (sales["product_category_name_english"]
     .fillna("unknown"))
 sales["order_date"] = pd.to_datetime(sales["order_purchase_timestamp"]).dt.date
 
-columns = ["order_id", "order_date", "order_status", "category",
-           "price", "freight_value", "customer_city", "customer_state"]
+columns = ["order_id", "order_item_id", "product_id", "order_date",
+           "order_status", "category", "price", "freight_value",
+           "customer_city", "customer_state"]
 
 Path("data").mkdir(exist_ok=True)
 sales[columns].to_csv("data/sales.csv", index=False)
