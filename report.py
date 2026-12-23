@@ -17,8 +17,15 @@ def build_report(df):
              f"Average order: R$ {total / orders:,.2f}\n"
              f"Top categories:\n{cats.to_csv(index=False)}\n"
              f"Top states:\n{states.to_csv(index=False)}")
-    summary = ask_gemini("Write a business summary of 4 to 5 sentences for managers, "
-                         "using only these figures. Do not invent any numbers.\n" + facts)
+    try:
+        summary = ask_gemini("Write a business summary of 4 to 5 sentences for managers, "
+                             "using only these figures. Do not invent any numbers.\n" + facts)
+    except Exception:
+        # no key or no quota: write a plain summary from the numbers
+        summary = (f"Total sales were R$ {total:,.0f} across {orders:,} orders, "
+                   f"an average of R$ {total / orders:,.2f} per order. "
+                   f"The top category was {cats.iloc[0]['category']} and the "
+                   f"top state was {states.iloc[0]['customer_state']}.")
 
     return f"""<html><head><meta charset="utf-8"><title>InsightIQ Report</title>
 <style>
