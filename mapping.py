@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 NONE = "(none)"
+CURRENCIES = [NONE, "$", "€", "£", "₹", "R$"]
 HINTS = {
     "date": ["order_date", "date", "time", "day"],
     "amount": ["price", "sales", "revenue", "amount", "total", "value", "profit"],
@@ -13,6 +14,7 @@ HINTS = {
     "status": ["status"],
 }
 KNOWN = {"order_id", "order_date", "order_status", "category", "price", "customer_state"}
+BAD_WORDS = ("cancel", "unavail", "return", "refund", "fail", "reject", "void")
 
 def _date_columns(df):
     found = []
@@ -94,11 +96,29 @@ def choose_columns(df):
                             index=_index(optional, g["id"]), key=f"m_id_{sig}")
         status = f.selectbox("Status column (optional)", optional,
                              index=_index(optional, g["status"]), key=f"m_status_{sig}")
-        dayfirst = st.checkbox("Dates are written day first (31/12/2026)",
-                               key=f"m_day_{sig}")
+
+        exclude = []
+        if _clean(status):
+            values = sorted(df[status].dropna().astype(str).unique())
+            if len(values) <= 40:
+                default = [v for v in values
+                           if any(w in v.lower() for w in BAD_WORDS)]
+                exclude = st.multiselect(
+                    "Exclude these statuses from the analysis", values,
+                    default=default, key=f"m_excl_{sig}_{status}")
+            else:
+                st.caption("The status column has many values, so none are excluded.")
+
+        h, i = st.columns(2)
+        default_cur = CURRENCIES.index("R$") if KNOWN.issubset(cols) else 0
+        currency = h.selectbox("Currency symbol", CURRENCIES,
+                               index=default_cur, key=f"m_cur_{sig}")
+        dayfirst = i.checkbox("Dates are written day first (31/12/2026)",
+                              key=f"m_day_{sig}")
     return {"date": date, "amount": amount, "category": _clean(category),
             "group": _clean(group), "id": _clean(ident),
-            "status": _clean(status), "dayfirst": dayfirst}
+            "status": _clean(status), "dayfirst": dayfirst,
+            "exclude": exclude, "currency": "" if currency == NONE else currency}
 
 def standardize(df, m):
     """Rename the chosen columns to the names the dashboard, forecast and report use."""
@@ -120,5 +140,7 @@ def standardize(df, m):
                      else pd.Series(df.index.astype(str), index=df.index)),
         "order_status": text(m["status"], "ok"),
     })
-    clean = std.dropna(subset=["order_date", "price"])
-    return clean, len(std) - len(clean)
+    ok = std.dropna(subset=["order_date", "price"])
+    unreadable = len(std) - len(ok)
+    kept = ok[~ok["order_status"].isin(m["exclude"])] if m["exclude"] else ok
+    return kept, unreadable, len(ok) - len(kept)

@@ -25,7 +25,7 @@ with st.sidebar:
     st.text_input("Your own Gemini API key (optional)", type="password",
                   key="user_key",
                   help="Used only in this browser session to answer your typed questions.")
-        file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx", "xls"])
+    file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx", "xls"])
     if SAMPLE.exists() and st.button("Try sample data"):
         st.session_state["use_sample"] = True
     if file:
@@ -48,32 +48,48 @@ if df is None:
     welcome()
     st.stop()
 
-mapping = choose_columns(df)
-std = None
-if mapping:
-    std, dropped = standardize(df, mapping)
-    if dropped:
-        st.caption(f"{dropped:,} rows were ignored because their date or amount "
-                   "could not be read.")
-    if std.empty:
-        st.error("No usable rows with these column choices. "
-                 "Try a different date or amount column.")
-        std = None
-
 def needs_mapping():
-    st.info("Choose a date column and an amount column in 'Map your columns' above.")
+    st.info("Choose a date column and an amount column in the "
+            "'Setup & quality' tab.")
 
-tabs = st.tabs(["🧹 Data quality", "📊 Dashboard", "📈 Forecast",
+tabs = st.tabs(["🧹 Setup & quality", "📊 Dashboard", "📈 Forecast",
                 "💬 Ask AI", "📄 Report", "🧪 Accuracy test"])
+
+std = None
+mapping = None
 with tabs[0]:
+    mapping = choose_columns(df)
+    if mapping:
+        std, unreadable, excluded = standardize(df, mapping)
+        notes = []
+        if unreadable:
+            notes.append(f"{unreadable:,} rows ignored (date or amount unreadable)")
+        if excluded:
+            notes.append(f"{excluded:,} rows excluded by status")
+        if notes:
+            st.caption(" · ".join(notes))
+        if std.empty:
+            st.error("No usable rows with these column choices. "
+                     "Try a different date or amount column.")
+            std = None
     quality_section(df)
+
 with tabs[1]:
-    dashboard_section(std) if std is not None else needs_mapping()
+    if std is not None:
+        dashboard_section(std, mapping)
+    else:
+        needs_mapping()
 with tabs[2]:
-    forecast_section(std) if std is not None else needs_mapping()
+    if std is not None:
+        forecast_section(std)
+    else:
+        needs_mapping()
 with tabs[3]:
     ask_section(df)
 with tabs[4]:
-    report_section(std) if std is not None else needs_mapping()
+    if std is not None:
+        report_section(std)
+    else:
+        needs_mapping()
 with tabs[5]:
     evaluate_section(df)
