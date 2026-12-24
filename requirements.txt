@@ -2,8 +2,9 @@ streamlit
 pandas
 duckdb
 openpyxl
+xlrd
 plotly
 scikit-learn
-google-genai
 statsmodels
+google-genai
 requests
