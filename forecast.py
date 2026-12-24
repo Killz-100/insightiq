@@ -40,15 +40,32 @@ def _features(index, start_t, seasonal):
     dummies = np.column_stack([(months == m).astype(float) for m in range(2, 13)])
     return np.hstack([t, dummies])
 
-def _regression(seasonal):
+def _regression(seasonal, window=None):
     def run(train, future):
-        model = LinearRegression().fit(_features(train.index, 0, seasonal), train.values)
+        data = train.iloc[-window:] if window else train
+        offset = len(train) - len(data)
+        model = LinearRegression().fit(
+            _features(data.index, offset, seasonal), data.values)
         return model.predict(_features(future, len(train), seasonal))
     return run
+
+def _naive(train, future):
+    return np.repeat(train.values[-1], len(future))
+
+def _recent_mean(train, future):
+    return np.repeat(train.values[-3:].mean(), len(future))
 
 def _seasonal_naive(train, future):
     last_year = train.values[-12:]
     return np.array([last_year[i % 12] for i in range(len(future))])
+
+def _damped_trend(train, future):
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        fit = ExponentialSmoothing(
+            train.values.astype(float), trend="add", damped_trend=True,
+            initialization_method="estimated").fit()
+        return fit.forecast(len(future))
 
 def _holt_winters(train, future):
     with warnings.catch_warnings():
@@ -60,7 +77,14 @@ def _holt_winters(train, future):
         return fit.forecast(len(future))
 
 def _models(n):
-    models = {"Linear trend": _regression(False)}
+    models = {
+        "Naive (last month)": _naive,
+        "Average of last 3 months": _recent_mean,
+        "Linear trend (all months)": _regression(False),
+        "Linear trend (last 12 months)": _regression(False, 12),
+    }
+    if ExponentialSmoothing is not None:
+        models["Damped trend"] = _damped_trend
     if n >= HOLDOUT + 24:   # seasonal models need two full years to train
         models["Trend + month effects"] = _regression(True)
         models["Seasonal naive (same month last year)"] = _seasonal_naive
@@ -114,7 +138,7 @@ def forecast_section(df):
     st.plotly_chart(fig)
 
     a, b = st.columns(2)
-    a.metric("Best model", best_name.split(" (")[0])
+    a.metric("Best model", best_name)
     b.metric("Backtest error (MAPE)", f"{best['MAPE %']:.1f}%")
 
     table = pd.DataFrame(results).sort_values("MAE")
@@ -124,8 +148,8 @@ def forecast_section(df):
                "then scored on those months. The lowest MAE wins and is refit "
                "on all the data for the forecast.")
     st.dataframe(table, hide_index=True)
-    if len(models) == 1:
-        st.caption("Only the linear trend ran: seasonal models need at least "
-                   f"{HOLDOUT + 24} months of data.")
+    if len(monthly) < HOLDOUT + 24:
+        st.caption(f"Seasonal models need at least {HOLDOUT + 24} months of "
+                   f"data and this file has {len(monthly)}, so they were skipped.")
     st.caption("No confidence intervals are shown. With a short history the "
                "choice of model is noisy, so treat forecasts as a rough guide.")
