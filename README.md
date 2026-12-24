@@ -27,7 +27,6 @@ Upload a sales-style CSV or Excel file, check its quality, explore a dashboard, 
 - **Olist text-to-SQL test:** 8 of 8 hand-written questions answered correctly in one run. Reference queries were written by me, and the questions are mostly simple single-table queries.
 - **Olist forecast (20 months of data):** best model was the 3-month average, with a backtest MAPE of 8.7% on the last 6 months. The plain linear trend scored 24.7% on the same test. The seasonal models were skipped because they need at least 30 months.
 - **Superstore forecast (48 months):** best model was Holt-Winters (damped trend + seasonality), with a backtest MAPE of 15.6%.
-- **Superstore text-to-SQL test:** <<SUPERSTORE_ACCURACY, for example "X of Y answered correctly">>. These questions are generated automatically from the column mapping, so they are simple aggregates.
 
 ## How it works
 1. The uploaded file is read with pandas, and you confirm the column mapping.
@@ -66,4 +65,4 @@ GROQ_MODEL = "model-code"
 ## Stack
 Python, Streamlit, pandas, DuckDB, Plotly, scikit-learn, statsmodels, Gemini and Groq APIs.
 
-Built by Abhishek · [GitHub](https://github.com/Killz-100)
+Built by Abhi · [GitHub](https://github.com/Killz-100)
