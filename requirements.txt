@@ -5,3 +5,5 @@ openpyxl
 plotly
 scikit-learn
 google-genai
+statsmodels
+requests

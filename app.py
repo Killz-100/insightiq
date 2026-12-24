@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
-from ai import ask_section
+from ai import ask_section, get_api_key
 from dashboard import dashboard_section
 from evaluate import evaluate_section
 from forecast import forecast_section
@@ -22,9 +22,15 @@ with st.sidebar:
     st.markdown("### 📊 InsightIQ")
     st.caption("AI-powered business intelligence")
     st.divider()
-    st.text_input("Your own Gemini API key (optional)", type="password",
-                  key="user_key",
-                  help="Used only in this browser session to answer your typed questions.")
+    st.selectbox("AI provider for your key", ["Gemini", "Groq"], key="provider")
+    st.text_input("Your own API key (optional)", type="password", key="user_key",
+                  help="Press Enter after pasting. Used only in this browser session.")
+    if st.session_state.get("user_key", "").strip():
+        st.caption(f"🔑 Using the {st.session_state['provider']} key you pasted")
+    elif get_api_key():
+        st.caption("🔑 Using the app's built-in key")
+    else:
+        st.caption("🔑 No key set (suggested questions still work)")
     file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx", "xls"])
     if SAMPLE.exists() and st.button("Try sample data"):
         st.session_state["use_sample"] = True
@@ -85,11 +91,11 @@ with tabs[2]:
     else:
         needs_mapping()
 with tabs[3]:
-    ask_section(df)
+    ask_section(df, mapping)
 with tabs[4]:
     if std is not None:
         report_section(std)
     else:
         needs_mapping()
 with tabs[5]:
-    evaluate_section(df)
+    evaluate_section(df, mapping)
