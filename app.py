@@ -94,7 +94,7 @@ with tabs[3]:
     ask_section(df, mapping)
 with tabs[4]:
     if std is not None:
-        report_section(std)
+        report_section(std, mapping)
     else:
         needs_mapping()
 with tabs[5]:
