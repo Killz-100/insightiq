@@ -1,6 +1,5 @@
 from pathlib import Path
 
-import pandas as pd
 import streamlit as st
 
 from ai import ask_section, get_api_key
@@ -16,7 +15,10 @@ from style import apply_style, hero, welcome
 st.set_page_config(page_title="InsightIQ", page_icon="📊", layout="wide")
 apply_style()
 
-SAMPLE = Path("sample_data/sales_sample.csv")
+SAMPLE_DIR = Path("sample_data")
+SAMPLE_FILES = (sorted(p for p in SAMPLE_DIR.iterdir()
+                       if p.suffix.lower() in (".csv", ".xlsx", ".xls"))
+                if SAMPLE_DIR.exists() else [])
 
 def safe(section, *args):
     """Run one tab so an error in it never takes the whole app down."""
@@ -27,6 +29,7 @@ def safe(section, *args):
 
 df = None
 load_note = ""
+source = ""
 with st.sidebar:
     st.markdown("### 📊 InsightIQ")
     st.caption("AI-powered business intelligence")
@@ -43,20 +46,33 @@ with st.sidebar:
     else:
         st.caption("🔑 No key set (suggested questions still work)")
     file = st.file_uploader("Upload CSV or Excel", type=["csv", "xlsx", "xls"])
-    if SAMPLE.exists() and st.button("Try sample data"):
-        st.session_state["use_sample"] = True
+
+    sample = None
+    if SAMPLE_FILES:
+        names = [p.name for p in SAMPLE_FILES]
+        picked = st.selectbox("Or try a sample dataset", names, key="sample_name")
+        sample = SAMPLE_DIR / picked
+        if st.button("Load sample dataset"):
+            st.session_state["use_sample"] = True
+
+    name = data = origin = None
+    if file:
+        name, data, origin = file.name, file.getvalue(), "Uploaded file"
+    elif sample is not None and st.session_state.get("use_sample"):
+        name, data, origin = sample.name, sample.read_bytes(), "Sample dataset"
+
+    sheet = None
     try:
-        if file:
-            data = file.getvalue()
-            sheet = None
-            if not file.name.lower().endswith(".csv"):
+        if name:
+            if not name.lower().endswith(".csv"):
                 sheet = st.selectbox("Sheet", excel_sheets(data))
-            df, load_note = load_table(file.name, data, sheet)
+            df, load_note = load_table(name, data, sheet)
             if df.empty:
                 raise ValueError("the file has no data rows")
-        elif st.session_state.get("use_sample"):
-            df = pd.read_csv(SAMPLE)
-            st.success("Using the 5,000-row sample file")
+            kind = "CSV" if name.lower().endswith(".csv") else "Excel"
+            sheet_part = f" · sheet **{sheet}**" if sheet else ""
+            source = (f"📂 **{origin}:** `{name}` · {kind}{sheet_part} · "
+                      f"{len(df):,} rows × {df.shape[1]} columns")
     except Exception as error:
         df = None
         st.error(f"Could not read this file ({error}). Check that it is a valid "
@@ -68,6 +84,7 @@ hero()
 if df is None:
     welcome()
     st.stop()
+st.info(source)
 
 def needs_mapping():
     st.info("Choose a date column and an amount column in the "
