@@ -14,6 +14,7 @@ DEFAULT_MODEL = "gemini-4-hydrogen"
 OK = "order_status NOT IN ('canceled', 'unavailable')"
 MAX_QUESTION_CHARS = 300
 MAX_RESULT_ROWS = 5000
+HISTORY_LIMIT = 12
 
 # stored SQL for the Olist sales file: these run without any AI request
 SAMPLES = {
@@ -220,8 +221,9 @@ def _clean_sql(text):
     return text.replace("```sql", "").replace("```", "").strip()
 
 def _answer(df, question, explain, sql=None, hint=""):
+    ai_written = sql is None
     repaired = False
-    if sql is None:
+    if ai_written:
         sql = _clean_sql(ask_gemini(_sql_prompt(df, question, hint)))
         try:
             result = run_sql(df, sql)
@@ -249,7 +251,34 @@ SQL: {sql}
 First rows of the result:
 {result.head(20).to_csv(index=False)}""")
     return {"question": question, "sql": sql, "result": result,
-            "answer": answer, "note": " ".join(notes)}
+            "answer": answer, "note": " ".join(notes), "ai": ai_written}
+
+def _matches(result, expected):
+    """True if the expected number or text appears in a result cell."""
+    try:
+        target = float(expected.strip().replace(",", ""))
+    except ValueError:
+        target = None
+    for value in result.to_numpy().ravel():
+        if target is not None:
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                continue
+            if abs(number - target) <= max(0.01, abs(target) * 0.0001):
+                return True
+        elif str(value).strip().lower() == expected.strip().lower():
+            return True
+    return False
+
+def verdict_of(item):
+    """'correct', 'wrong' or None (not checked yet) for one answered question."""
+    expected = (item.get("expected") or "").strip()
+    if expected:
+        return "correct" if _matches(item["result"], expected) else "wrong"
+    return item.get("verdict")
+
+_STATUS = {"correct": "✅ Correct", "wrong": "❌ Wrong", None: "⏳ Not checked yet"}
 
 def ask_section(df, mapping=None):
     st.subheader("Ask your data")
@@ -310,7 +339,11 @@ def ask_section(df, mapping=None):
                 with st.spinner("Thinking..."):
                     item = _answer(df, question, explain,
                                    samples[clicked] if clicked else None, hint)
-                st.session_state["history"].insert(0, item)
+                st.session_state["qid"] = st.session_state.get("qid", 0) + 1
+                item["id"] = st.session_state["qid"]
+                history = st.session_state["history"]
+                history.insert(0, item)
+                del history[HISTORY_LIMIT:]
             except Exception as error:
                 st.error(_friendly(error))
                 with st.expander("Technical details"):
@@ -322,7 +355,7 @@ def ask_section(df, mapping=None):
         if st.button("Clear history"):
             st.session_state["history"] = []
             st.rerun()
-    for i, item in enumerate(history[:8]):
+    for i, item in enumerate(history):
         with st.expander(item["question"], expanded=(i == 0)):
             if item.get("note"):
                 st.warning(item["note"])
@@ -330,7 +363,22 @@ def ask_section(df, mapping=None):
             st.dataframe(item["result"])
             if item["answer"]:
                 st.write(item["answer"])
+            if item.get("ai"):
+                st.markdown("**Check this answer** against your own calculation:")
+                item["expected"] = st.text_input(
+                    "Expected value (optional: a number or text that should "
+                    "appear in the result)",
+                    value=item.get("expected", ""), key=f"exp_{item['id']}")
+                b1, b2, b3 = st.columns(3)
+                if b1.button("✅ Correct", key=f"ok_{item['id']}"):
+                    item["verdict"] = "correct"
+                if b2.button("❌ Wrong", key=f"bad_{item['id']}"):
+                    item["verdict"] = "wrong"
+                if b3.button("Reset check", key=f"reset_{item['id']}"):
+                    item["verdict"] = None
+                    item["expected"] = ""
+                st.caption(f"Status: {_STATUS[verdict_of(item)]}")
             st.download_button("Download result (CSV)",
                                item["result"].to_csv(index=False),
-                               file_name=f"result_{i + 1}.csv", mime="text/csv",
-                               key=f"download{i}")
+                               file_name=f"result_{item['id']}.csv", mime="text/csv",
+                               key=f"download{item['id']}")

@@ -2,7 +2,7 @@ import time
 
 import pandas as pd
 import streamlit as st
-from ai import OK, REQUIRED, _answer, get_api_key, run_sql
+from ai import OK, REQUIRED, _answer, get_api_key, run_sql, verdict_of
 from suggest import describe, suggestions
 
 # hand-written questions + reference SQL for the Olist sales file
@@ -30,6 +30,8 @@ TESTS = [
      "GROUP BY customer_state"),
 ]
 
+LABELS = {"correct": "✅ Correct", "wrong": "❌ Wrong", None: "⏳ Not checked yet"}
+
 def _norm(frame):
     rows = []
     for row in frame.itertuples(index=False):
@@ -52,27 +54,55 @@ def _try_answer(df, question, hint):
             time.sleep(3)
     raise last
 
-def evaluate_section(df, mapping=None):
-    st.subheader("Accuracy test")
+def my_questions_section():
+    st.subheader("Accuracy on your own questions")
+    st.caption("Typed questions you asked in the Ask AI tab. Suggested questions "
+               "are left out because they run stored SQL, not the AI. Mark each "
+               "answer ✅ or ❌ there, or type the value you expect, and the "
+               "score appears here.")
+    items = [i for i in st.session_state.get("history", []) if i.get("ai")]
+    if not items:
+        st.info("No typed questions yet. Ask one in the Ask AI tab, then check "
+                "the answer there.")
+        return
+    verdicts = [verdict_of(i) for i in items]
+    correct, wrong = verdicts.count("correct"), verdicts.count("wrong")
+    a, b, c = st.columns(3)
+    a.metric("Correct", f"{correct} of {correct + wrong} checked")
+    b.metric("Wrong", wrong)
+    c.metric("Not checked yet", verdicts.count(None))
+    table = pd.DataFrame({
+        "Question": [i["question"] for i in items],
+        "Status": [LABELS[v] for v in verdicts],
+        "Expected value": [i.get("expected") or "" for i in items],
+        "SQL": [i["sql"] for i in items]})
+    st.dataframe(table, hide_index=True)
+    st.download_button("Download my results (CSV)", table.to_csv(index=False),
+                       file_name="my_questions_accuracy.csv", mime="text/csv")
+    st.caption("This score comes from your own checks, so it is only as reliable "
+               "as those checks. The history holds the last "
+               "12 questions of this session.")
+
+def _builtin_tests(df, mapping):
     olist = REQUIRED.issubset(df.columns) and \
         {"freight_value", "customer_city"}.issubset(df.columns)
     if olist:
         tests, hint = TESTS, ""
         st.caption("Hand-written reference queries for the Olist sales file. "
                    "Row order is ignored. Questions that fail because of API "
-                   "errors are not scored.")
+                   "errors are not scored. This runs only when you click the button.")
     elif mapping:
         tests, hint = suggestions(df, mapping), describe(mapping)
         st.caption("Questions and reference queries are generated automatically "
                    "from your column mapping. They are simple aggregates, so "
                    "report them separately from hand-written tests. Row order "
                    "is ignored. Questions that fail because of API errors are "
-                   "not scored.")
+                   "not scored. This runs only when you click the button.")
     else:
         st.info("Set up your columns in the 'Setup & quality' tab first.")
         return
     if not get_api_key():
-        st.info("Paste a Gemini API key in the sidebar to run the test.")
+        st.info("Paste a Gemini or Groq API key in the sidebar to run the test.")
         return
 
     key = f"eval_{abs(hash(tuple(df.columns)))}"
@@ -139,3 +169,9 @@ def evaluate_section(df, mapping=None):
                 if r["AI result"] is not None:
                     st.write("AI result")
                     st.dataframe(r["AI result"])
+
+def evaluate_section(df, mapping=None):
+    my_questions_section()
+    st.divider()
+    with st.expander("Built-in test set (runs only when you click its button)"):
+        _builtin_tests(df, mapping)
