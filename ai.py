@@ -1,3 +1,5 @@
+import datetime
+import threading
 import time
 
 import duckdb
@@ -10,6 +12,8 @@ from suggest import describe, suggestions
 
 DEFAULT_MODEL = "gemini-4-hydrogen"
 OK = "order_status NOT IN ('canceled', 'unavailable')"
+MAX_QUESTION_CHARS = 300
+MAX_RESULT_ROWS = 5000
 
 # stored SQL for the Olist sales file: these run without any AI request
 SAMPLES = {
@@ -38,10 +42,19 @@ WHERE order_status = 'delivered'""",
 REQUIRED = {"order_id", "order_date", "order_status", "category",
             "price", "customer_state"}
 
+class AIUnavailable(Exception):
+    """The AI cannot be used right now (limit reached, no key...)."""
+
 def _secret(name, default=""):
     try:
         return st.secrets.get(name, default)
     except Exception:
+        return default
+
+def _int_secret(name, default):
+    try:
+        return int(_secret(name, default))
+    except (TypeError, ValueError):
         return default
 
 def _resolve_key(provider, first, own):
@@ -58,6 +71,23 @@ def get_api_key():
 
 def _is_quota(error):
     return "429" in str(error) or "RESOURCE_EXHAUSTED" in str(error)
+
+@st.cache_resource
+def _budget():
+    return {"day": None, "count": 0, "lock": threading.Lock()}
+
+def _spend_builtin():
+    """Count one call of the built-in key against the shared daily limit."""
+    limit = _int_secret("DAILY_AI_LIMIT", 40)
+    state = _budget()
+    today = datetime.date.today()
+    with state["lock"]:
+        if state["day"] != today:
+            state["day"], state["count"] = today, 0
+        if state["count"] >= limit:
+            return False
+        state["count"] += 1
+        return True
 
 def _ask_groq(prompt, key):
     reply = requests.post(
@@ -100,6 +130,13 @@ def _ask_cached(prompt, first, own):
         key = _resolve_key(provider, first, own)
         if not key:
             continue
+        builtin = not (own and provider == first)
+        if builtin and not _spend_builtin():
+            last_error = AIUnavailable(
+                "The shared daily AI limit for this demo has been reached. "
+                "Use the suggested questions, come back tomorrow, or paste your "
+                "own free API key in the sidebar.")
+            continue
         try:
             if provider == "Groq":
                 return _ask_groq(prompt, key)
@@ -107,8 +144,8 @@ def _ask_cached(prompt, first, own):
         except Exception as error:
             last_error = error
     if last_error is None:
-        raise ValueError("No API key found. Choose a provider and paste a "
-                         "free key in the sidebar.")
+        raise AIUnavailable("No API key found. Choose a provider and paste a "
+                            "free key in the sidebar.")
     raise last_error
 
 def ask_gemini(prompt):
@@ -117,15 +154,36 @@ def ask_gemini(prompt):
                        st.session_state.get("provider", "Gemini"),
                        st.session_state.get("user_key", "").strip())
 
+def _friendly(error):
+    if isinstance(error, AIUnavailable):
+        return str(error)
+    if isinstance(error, duckdb.Error):
+        return ("The AI wrote a query that does not work on this data, even "
+                "after one correction. Try rephrasing the question.")
+    text = str(error)
+    low = text.lower()
+    if "429" in text or "resource_exhausted" in low or "quota" in low:
+        return ("The free AI quota is used up right now. Try a suggested "
+                "question, wait and retry later, or paste your own free API "
+                "key in the sidebar.")
+    if "503" in text or "unavailable" in low or "overloaded" in low:
+        return "The AI service is busy. Please try again in a minute."
+    if "401" in text or "403" in text or "api key" in low or "api_key" in low:
+        return ("The API key was rejected. Check that you pasted it correctly "
+                "and chose the matching provider.")
+    return ("The AI could not answer this question. Try rephrasing it or "
+            "asking something simpler.")
+
 def run_sql(df, sql):
     # only allow one read-only query
     statements = duckdb.extract_statements(sql)
     if len(statements) != 1 or statements[0].type != duckdb.StatementType.SELECT:
         raise ValueError("Only SELECT queries are allowed.")
-    # stop the query from reading files on your PC
-    con = duckdb.connect(config={"enable_external_access": False})
+    # no file access, and a memory limit so a runaway query fails safely
+    con = duckdb.connect(config={"enable_external_access": False,
+                                 "memory_limit": "1GB"})
     con.register("sales", df)
-    return con.execute(sql).df().round(2)
+    return con.execute(sql).df().round(2).head(MAX_RESULT_ROWS)
 
 def _rules(df, hint=""):
     if REQUIRED.issubset(df.columns):
@@ -139,9 +197,8 @@ def _rules(df, hint=""):
             "contain spaces or symbols in double quotes.")
     return f"{base} {hint}".strip()
 
-def _answer(df, question, explain, sql=None, hint=""):
-    if sql is None:
-        sql = ask_gemini(f"""Write one DuckDB SELECT query for this question.
+def _sql_prompt(df, question, hint, previous=None, error=None):
+    prompt = f"""Write one DuckDB SELECT query for this question.
 Table: sales
 Columns:
 {df.dtypes.to_string()}
@@ -149,17 +206,50 @@ Example rows:
 {df.head(3).to_csv(index=False)}
 Rules: {_rules(df, hint)}
 Return only the SQL.
-Question: {question}""")
-        sql = sql.replace("```sql", "").replace("```", "").strip()
-    result = run_sql(df, sql)
+Question: {question}"""
+    if previous:
+        prompt += f"""
+
+A previous attempt failed.
+Previous SQL: {previous}
+Error: {error}
+Write a corrected query."""
+    return prompt
+
+def _clean_sql(text):
+    return text.replace("```sql", "").replace("```", "").strip()
+
+def _answer(df, question, explain, sql=None, hint=""):
+    repaired = False
+    if sql is None:
+        sql = _clean_sql(ask_gemini(_sql_prompt(df, question, hint)))
+        try:
+            result = run_sql(df, sql)
+        except Exception as error:
+            repaired = True      # one automatic repair attempt
+            sql = _clean_sql(ask_gemini(
+                _sql_prompt(df, question, hint, sql, str(error)[:300])))
+            result = run_sql(df, sql)
+    else:
+        result = run_sql(df, sql)
+
+    notes = []
+    if repaired:
+        notes.append("The first query failed, so the AI corrected it once.")
+    if result.empty:
+        notes.append("The query ran but returned no rows. Check the question, "
+                     "the filters or the spelling of values.")
+    if len(result) >= MAX_RESULT_ROWS:
+        notes.append(f"Showing only the first {MAX_RESULT_ROWS:,} rows.")
     answer = ""
-    if explain:
+    if explain and not result.empty:
         answer = ask_gemini(f"""Answer in 2 sentences, using only these results.
 Question: {question}
 SQL: {sql}
 First rows of the result:
 {result.head(20).to_csv(index=False)}""")
-    return {"question": question, "sql": sql, "result": result, "answer": answer}
+    return {"question": question, "sql": sql, "result": result,
+            "answer": answer, "note": " ".join(notes)}
 
 def ask_section(df, mapping=None):
     st.subheader("Ask your data")
@@ -184,9 +274,16 @@ def ask_section(df, mapping=None):
             if cols[i % 2].button(q, key=f"sample{i}"):
                 clicked = q
 
-    has_key = bool(get_api_key())
-    if has_key:
+    own = st.session_state.get("user_key", "").strip()
+    builtin = bool(_secret("GEMINI_API_KEY") or _secret("GROQ_API_KEY"))
+    session_limit = _int_secret("SESSION_AI_LIMIT", 10)
+    used = st.session_state.get("builtin_typed", 0)
+
+    if get_api_key():
         explain = st.checkbox("Also write a short explanation (uses an extra AI request)")
+        if builtin and not own:
+            st.caption(f"{max(session_limit - used, 0)} free typed questions left in "
+                       "this session. Paste your own free key in the sidebar for more.")
     else:
         explain = False
         st.info("To ask your own questions, choose a provider and paste a free "
@@ -195,16 +292,29 @@ def ask_section(df, mapping=None):
     with st.form("ask"):
         typed = st.text_input("Or type your own question")
         submitted = st.form_submit_button("Ask")
+    typed = typed.strip()
     question = clicked or (typed if submitted and typed else None)
 
     if question:
-        try:
-            with st.spinner("Thinking..."):
-                item = _answer(df, question, explain,
-                               samples[clicked] if clicked else None, hint)
-            st.session_state["history"].insert(0, item)
-        except Exception as error:
-            st.error(f"Something went wrong: {error}")
+        counts = clicked is None and builtin and not own
+        if len(question) > MAX_QUESTION_CHARS:
+            st.warning(f"Please keep questions under {MAX_QUESTION_CHARS} characters.")
+        elif counts and used >= session_limit:
+            st.warning("You have used the free typed questions for this session. "
+                       "Paste your own free API key in the sidebar to continue, "
+                       "or use the suggested questions.")
+        else:
+            if counts:
+                st.session_state["builtin_typed"] = used + 1
+            try:
+                with st.spinner("Thinking..."):
+                    item = _answer(df, question, explain,
+                                   samples[clicked] if clicked else None, hint)
+                st.session_state["history"].insert(0, item)
+            except Exception as error:
+                st.error(_friendly(error))
+                with st.expander("Technical details"):
+                    st.code(str(error)[:1000])
 
     history = st.session_state["history"]
     if history:
@@ -214,6 +324,8 @@ def ask_section(df, mapping=None):
             st.rerun()
     for i, item in enumerate(history[:8]):
         with st.expander(item["question"], expanded=(i == 0)):
+            if item.get("note"):
+                st.warning(item["note"])
             st.code(item["sql"], language="sql")
             st.dataframe(item["result"])
             if item["answer"]:

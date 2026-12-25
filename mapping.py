@@ -16,6 +16,20 @@ HINTS = {
 KNOWN = {"order_id", "order_date", "order_status", "category", "price", "customer_state"}
 BAD_WORDS = ("cancel", "unavail", "return", "refund", "fail", "reject", "void")
 
+def to_number(series):
+    """Turn numbers, or text like '$1,200.50' and '(150.00)', into floats."""
+    if pd.api.types.is_numeric_dtype(series):
+        return pd.to_numeric(series, errors="coerce")
+    text = series.astype(str).str.strip()
+    negative = text.str.startswith("(") & text.str.endswith(")")
+    text = text.str.replace(r"R\$|[\s$€£₹()]", "", regex=True)
+    if text.str.contains(r",\d{1,2}$").mean() > 0.5:      # 1.234,50 style
+        text = text.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
+    else:                                                  # 1,234.50 style
+        text = text.str.replace(",", "", regex=False)
+    values = pd.to_numeric(text, errors="coerce")
+    return values.where(~negative, -values)
+
 def _date_columns(df):
     found = []
     for col in df.columns:
@@ -34,6 +48,19 @@ def _date_columns(df):
             found.append(col)
     return found
 
+def _amount_columns(df, dates):
+    cols = []
+    for col in df.columns:
+        if col in dates or pd.api.types.is_datetime64_any_dtype(df[col]):
+            continue
+        if pd.api.types.is_numeric_dtype(df[col]):
+            cols.append(col)
+            continue
+        sample = df[col].dropna().head(200)
+        if len(sample) and to_number(sample).notna().mean() > 0.9:
+            cols.append(col)
+    return cols
+
 def _pick(hints, pool, used, fallback):
     for hint in hints:
         for col in pool:
@@ -50,7 +77,7 @@ def _pick(hints, pool, used, fallback):
 
 def guess(df):
     dates = _date_columns(df)
-    numeric = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
+    numeric = _amount_columns(df, dates)
     text = [c for c in df.columns if c not in numeric and c not in dates]
     small = [c for c in text if df[c].nunique() <= max(60, len(df) * 0.02)]
     used = set()
@@ -70,7 +97,7 @@ def _clean(value):
     return None if value == NONE else value
 
 def choose_columns(df):
-    numeric = [c for c in df.columns if pd.api.types.is_numeric_dtype(df[c])]
+    numeric = _amount_columns(df, _date_columns(df))
     if not numeric:
         st.warning("No numeric column found, so the dashboard, forecast and report "
                    "are unavailable. Data quality and Ask AI still work.")
@@ -133,7 +160,7 @@ def standardize(df, m):
 
     std = pd.DataFrame({
         "order_date": dates,
-        "price": pd.to_numeric(df[m["amount"]], errors="coerce"),
+        "price": to_number(df[m["amount"]]),
         "category": text(m["category"], "All"),
         "customer_state": text(m["group"], "All"),
         "order_id": (df[m["id"]].astype(str) if m["id"]
