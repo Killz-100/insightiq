@@ -1,0 +1,1501 @@
+Age,Department,MonthlyIncome,OverTime,JobSatisfaction,TotalWorkingYears,DistanceFromHome,Attrition
+58,Research & Development,13171,Yes,2,37,9,No
+44,Research & Development,6640,Yes,2,23,26,Yes
+47,Sales,7996,No,4,25,13,No
+56,Research & Development,13334,Yes,3,33,2,No
+42,Research & Development,7809,No,3,23,10,No
+51,Sales,11257,No,1,29,18,No
+53,Research & Development,11386,No,1,32,20,No
+27,Research & Development,3487,Yes,4,8,13,No
+20,Sales,2082,No,3,0,14,No
+30,Research & Development,4963,No,3,11,4,No
+30,Research & Development,4995,No,2,11,21,No
+55,Research & Development,13204,No,1,35,12,No
+57,Sales,12243,No,2,32,4,No
+18,Sales,1807,Yes,2,0,22,Yes
+39,Research & Development,5611,No,1,15,15,No
+53,Research & Development,12359,No,2,34,17,No
+23,Sales,2380,No,3,0,6,No
+52,Research & Development,12974,No,4,33,18,No
+23,Research & Development,5966,No,4,1,15,No
+38,Research & Development,8272,No,2,17,9,No
+53,Sales,11978,No,4,34,1,No
+31,Sales,5374,No,3,11,15,No
+32,Research & Development,4552,No,4,11,28,No
+29,Sales,3372,Yes,4,7,13,Yes
+48,Sales,8296,Yes,4,25,23,No
+28,Research & Development,4266,No,2,8,27,No
+60,Research & Development,12907,No,2,39,23,No
+37,Research & Development,8712,No,4,19,26,No
+38,Research & Development,7061,No,4,18,15,No
+39,Research & Development,7583,No,2,19,13,No
+43,Research & Development,6358,No,2,19,12,No
+41,Sales,9233,Yes,1,17,15,No
+39,Sales,7308,No,3,15,9,No
+60,Research & Development,15847,No,1,40,9,No
+52,Human Resources,12696,Yes,4,33,14,No
+52,Sales,12968,No,3,31,17,No
+48,Human Resources,9762,No,2,27,5,No
+44,Sales,8961,No,2,20,4,No
+32,Research & Development,7987,Yes,4,8,24,No
+60,Sales,11952,No,4,39,29,No
+38,Sales,9232,No,4,19,21,No
+27,Sales,5098,Yes,3,2,13,Yes
+54,Sales,11965,No,4,32,23,No
+24,Research & Development,3418,No,3,0,1,No
+54,Research & Development,13276,No,4,33,29,No
+44,Research & Development,8416,Yes,2,24,9,No
+22,Sales,4121,No,3,4,12,No
+19,Sales,1500,Yes,3,0,28,Yes
+37,Research & Development,6151,No,1,16,16,No
+19,Research & Development,1742,No,3,0,9,No
+24,Research & Development,3164,No,1,3,19,No
+40,Human Resources,8560,No,2,21,12,No
+59,Sales,12576,No,2,34,25,No
+38,Human Resources,5519,No,2,17,29,No
+52,Research & Development,13892,No,3,32,27,No
+57,Research & Development,13720,No,4,35,23,No
+53,Sales,11512,Yes,1,29,29,No
+45,Sales,7660,No,4,20,11,No
+36,Sales,6030,No,2,13,29,Yes
+40,Research & Development,9053,No,2,21,5,No
+29,Research & Development,5246,No,3,8,28,No
+39,Sales,4915,Yes,1,16,12,No
+34,Research & Development,6211,No,4,10,17,No
+28,Sales,8046,No,4,7,11,No
+60,Research & Development,10308,No,1,36,24,No
+18,Sales,3724,Yes,2,0,26,Yes
+22,Research & Development,3514,Yes,1,2,7,Yes
+26,Research & Development,2643,No,4,1,16,No
+59,Research & Development,15388,Yes,4,40,18,No
+47,Research & Development,7764,Yes,4,24,27,No
+55,Research & Development,12781,Yes,3,36,5,No
+26,Human Resources,6262,No,2,7,29,No
+49,Human Resources,10657,No,1,30,6,No
+33,Research & Development,4225,No,4,8,26,No
+39,Sales,6562,No,1,14,15,No
+18,Research & Development,1952,No,3,0,12,Yes
+44,Sales,10287,No,4,21,24,No
+53,Research & Development,11182,No,3,35,12,No
+46,Sales,9736,No,2,22,14,No
+24,Research & Development,2076,No,4,4,16,No
+40,Research & Development,9485,Yes,1,22,27,No
+29,Research & Development,3491,No,3,4,20,No
+59,Research & Development,8834,Yes,3,34,29,No
+55,Research & Development,12853,Yes,4,37,25,No
+26,Research & Development,2584,No,4,5,4,No
+39,Research & Development,5872,No,2,14,24,No
+58,Research & Development,15038,Yes,1,38,12,No
+54,Sales,10082,No,2,32,10,No
+48,Sales,7912,No,2,24,23,No
+45,Human Resources,11837,Yes,3,27,22,No
+19,Sales,2643,No,3,0,8,No
+49,Research & Development,11962,No,2,27,11,No
+38,Research & Development,6539,Yes,1,13,2,Yes
+21,Research & Development,1500,No,3,0,23,No
+28,Research & Development,3538,No,2,4,6,No
+41,Research & Development,9337,No,3,19,1,No
+49,Research & Development,11501,No,4,28,9,No
+39,Research & Development,6981,Yes,3,16,25,Yes
+44,Research & Development,8160,Yes,3,20,15,Yes
+55,Research & Development,11321,No,4,32,21,No
+47,Research & Development,8786,No,4,25,28,No
+33,Research & Development,7123,Yes,3,8,5,No
+45,Research & Development,8949,No,2,23,13,No
+43,Human Resources,7825,No,4,24,8,No
+22,Research & Development,1911,No,2,0,22,Yes
+20,Research & Development,3396,Yes,4,0,10,Yes
+46,Research & Development,10571,Yes,4,26,19,Yes
+34,Sales,5971,No,4,13,15,No
+43,Research & Development,7275,Yes,4,20,29,No
+31,Research & Development,4489,Yes,1,7,27,Yes
+27,Research & Development,1555,No,4,4,12,No
+24,Research & Development,1500,No,1,0,29,No
+34,Sales,7966,Yes,3,16,6,No
+53,Research & Development,9749,No,3,28,18,No
+35,Research & Development,6883,No,4,14,15,No
+34,Research & Development,7923,No,2,14,4,No
+42,Research & Development,9741,No,1,23,16,No
+60,Research & Development,13445,No,4,39,29,No
+34,Research & Development,9046,No,1,14,3,No
+43,Sales,8364,No,2,18,28,No
+36,Sales,6263,Yes,4,15,14,Yes
+44,Sales,8723,Yes,3,19,3,No
+37,Research & Development,6923,No,1,14,15,No
+45,Research & Development,8444,Yes,1,25,20,No
+41,Research & Development,8190,No,3,20,18,No
+47,Research & Development,8456,No,3,22,20,No
+59,Research & Development,10154,No,4,36,15,No
+24,Research & Development,3127,No,4,3,20,Yes
+42,Human Resources,7471,No,1,19,6,No
+36,Sales,6439,Yes,4,16,22,Yes
+33,Research & Development,4391,Yes,3,14,12,Yes
+28,Sales,3182,No,2,4,1,No
+20,Research & Development,3011,Yes,2,2,25,Yes
+35,Research & Development,6546,No,2,14,9,No
+53,Human Resources,10059,No,2,32,10,No
+22,Sales,3560,No,3,1,10,No
+35,Research & Development,5480,No,2,16,29,No
+59,Sales,12864,No,2,38,19,No
+58,Research & Development,15310,No,3,40,8,No
+27,Sales,3326,Yes,2,6,3,Yes
+18,Research & Development,1870,Yes,2,0,2,Yes
+46,Research & Development,11384,No,4,27,9,No
+18,Research & Development,2026,No,1,0,17,No
+30,Research & Development,5494,Yes,4,12,6,Yes
+39,Research & Development,6973,Yes,3,15,11,No
+55,Sales,12474,Yes,2,31,2,Yes
+21,Research & Development,1500,Yes,4,3,13,Yes
+46,Sales,8199,No,3,24,14,No
+40,Sales,6578,No,1,19,24,No
+23,Sales,1500,No,4,0,6,Yes
+54,Research & Development,10967,Yes,2,34,15,No
+54,Research & Development,9866,Yes,2,30,14,No
+38,Research & Development,7351,Yes,2,16,5,No
+58,Research & Development,12325,Yes,4,39,6,No
+44,Sales,8811,Yes,2,22,24,No
+56,Research & Development,13354,No,4,37,23,No
+59,Research & Development,11962,No,4,37,6,No
+42,Research & Development,8821,Yes,4,22,4,No
+30,Sales,7033,No,4,9,16,No
+24,Research & Development,4016,No,1,4,23,No
+42,Sales,7316,No,1,20,20,No
+26,Research & Development,2980,No,4,2,20,No
+50,Research & Development,8934,No,2,27,26,No
+57,Sales,13193,No,4,37,5,No
+28,Research & Development,5519,No,1,7,25,No
+41,Research & Development,7374,No,1,21,11,No
+20,Research & Development,2243,No,2,0,17,No
+25,Research & Development,4425,No,3,2,12,No
+34,Research & Development,4690,No,1,10,1,No
+56,Sales,13091,No,1,37,14,No
+59,Sales,12165,No,3,39,23,No
+45,Sales,9056,Yes,3,27,20,No
+43,Research & Development,6912,Yes,2,18,19,No
+42,Sales,10432,Yes,3,19,1,No
+20,Research & Development,2289,No,1,1,26,No
+34,Human Resources,4664,No,3,10,5,No
+60,Research & Development,13024,No,1,40,1,No
+35,Sales,6501,No,4,15,21,No
+27,Sales,4967,No,4,6,25,No
+28,Research & Development,4127,No,2,5,3,No
+48,Sales,11969,No,2,25,16,No
+19,Human Resources,3037,Yes,1,1,25,No
+59,Research & Development,14317,No,4,36,17,No
+55,Research & Development,12352,Yes,4,34,11,No
+42,Research & Development,7987,No,2,17,4,No
+38,Sales,5248,No,1,16,2,No
+50,Research & Development,9348,Yes,2,25,29,No
+41,Sales,8297,No,1,21,23,No
+38,Research & Development,6408,No,4,15,11,No
+31,Research & Development,2997,Yes,1,11,8,No
+37,Sales,7197,No,4,13,28,No
+50,Research & Development,9875,No,4,28,29,No
+20,Human Resources,1974,No,3,0,21,No
+19,Research & Development,2194,No,2,0,27,No
+48,Research & Development,8946,No,1,24,20,No
+34,Sales,7189,Yes,4,15,26,No
+52,Research & Development,10215,No,3,33,25,No
+19,Research & Development,1500,No,3,0,26,Yes
+57,Sales,13489,Yes,1,38,15,No
+23,Sales,4075,Yes,4,5,3,No
+35,Research & Development,5688,No,1,13,23,Yes
+59,Research & Development,11331,Yes,4,34,1,No
+22,Research & Development,2059,Yes,2,2,22,No
+46,Research & Development,9990,No,4,27,12,No
+49,Research & Development,11197,No,2,26,9,No
+36,Research & Development,5710,No,2,16,13,No
+21,Research & Development,4328,No,3,0,26,No
+40,Research & Development,9393,No,2,21,12,Yes
+36,Sales,6716,No,2,17,15,No
+55,Research & Development,11840,No,3,30,18,No
+47,Research & Development,7741,Yes,2,25,19,No
+32,Research & Development,3782,No,3,12,23,No
+20,Sales,1500,Yes,3,0,18,Yes
+43,Research & Development,7888,Yes,4,21,23,No
+30,Research & Development,5470,No,3,12,17,No
+47,Sales,8042,No,4,22,27,No
+55,Research & Development,12139,No,2,34,20,No
+33,Sales,2178,No,2,8,20,Yes
+56,Research & Development,12054,No,4,32,8,No
+40,Sales,6957,No,1,22,26,No
+40,Sales,6187,No,3,16,17,No
+50,Sales,9845,No,3,28,3,No
+51,Research & Development,8393,Yes,4,26,5,No
+57,Research & Development,10655,Yes,3,35,1,No
+60,Research & Development,12493,No,3,40,22,No
+24,Sales,2766,No,2,1,14,No
+35,Research & Development,7408,No,3,15,23,No
+58,Sales,13817,No,1,38,26,No
+31,Research & Development,3827,Yes,2,9,27,No
+18,Research & Development,1550,No,1,0,12,No
+42,Research & Development,6155,Yes,2,17,16,Yes
+50,Sales,12000,No,1,32,4,No
+49,Research & Development,7895,Yes,4,28,2,No
+52,Research & Development,13506,No,2,34,4,No
+45,Research & Development,8078,No,4,22,3,No
+23,Research & Development,1840,No,1,1,7,No
+54,Research & Development,12707,No,2,35,23,No
+36,Research & Development,8779,No,1,18,26,No
+54,Research & Development,11591,No,3,31,14,No
+53,Research & Development,13283,No,1,34,10,No
+59,Research & Development,12461,No,4,35,28,No
+18,Research & Development,3976,Yes,2,0,25,No
+55,Research & Development,13234,No,1,33,10,No
+45,Sales,9941,Yes,1,27,28,No
+38,Sales,8707,Yes,3,16,22,No
+52,Research & Development,12218,No,1,34,23,No
+58,Research & Development,13524,No,1,39,25,No
+40,Research & Development,5594,No,2,15,27,No
+21,Research & Development,2153,No,2,0,24,No
+49,Research & Development,11273,No,4,28,8,No
+27,Sales,1500,No,4,2,19,No
+27,Sales,5520,No,4,8,6,No
+26,Research & Development,4038,No,2,4,21,No
+26,Research & Development,3673,No,2,3,8,Yes
+57,Sales,8812,No,1,32,8,No
+33,Sales,6576,Yes,1,15,1,Yes
+22,Research & Development,3278,No,2,0,9,No
+25,Sales,3264,No,2,6,27,No
+34,Research & Development,6248,Yes,3,13,23,No
+32,Research & Development,1606,No,3,7,6,Yes
+31,Research & Development,5546,No,4,8,26,No
+58,Research & Development,10945,No,2,33,19,No
+55,Research & Development,13626,Yes,1,36,14,No
+42,Human Resources,5609,No,3,19,9,No
+60,Sales,13131,No,4,35,24,No
+32,Research & Development,6136,No,3,14,16,No
+23,Research & Development,3469,No,3,0,28,No
+29,Research & Development,3909,No,3,9,13,Yes
+21,Research & Development,1758,No,4,0,22,No
+58,Research & Development,16391,No,4,40,21,No
+27,Sales,2344,Yes,1,3,7,Yes
+37,Research & Development,6693,No,1,18,6,No
+26,Research & Development,2448,No,2,1,17,No
+60,Research & Development,13033,No,2,42,9,No
+24,Human Resources,5609,No,4,6,24,No
+40,Research & Development,10450,No,1,21,5,No
+58,Research & Development,11455,No,3,35,24,No
+40,Sales,5189,No,3,17,10,No
+56,Research & Development,14266,No,1,37,7,No
+56,Research & Development,14470,Yes,3,38,25,No
+51,Research & Development,12166,No,2,31,4,No
+49,Research & Development,12288,Yes,2,30,28,No
+42,Research & Development,6779,No,1,19,20,No
+42,Research & Development,7058,No,1,17,1,No
+53,Research & Development,9799,Yes,4,32,11,No
+36,Human Resources,5278,Yes,2,16,25,No
+58,Research & Development,13757,No,3,36,3,No
+55,Research & Development,11494,Yes,1,35,22,No
+34,Research & Development,9435,No,4,15,15,No
+35,Research & Development,7349,No,1,17,3,Yes
+48,Research & Development,8731,No,4,25,17,No
+57,Research & Development,12697,Yes,2,33,5,No
+22,Research & Development,4662,No,1,0,13,No
+20,Research & Development,3083,Yes,4,0,26,No
+28,Research & Development,3839,No,1,10,21,No
+36,Sales,6865,Yes,2,14,6,No
+24,Sales,4431,No,1,1,18,No
+40,Research & Development,6948,No,3,18,27,No
+41,Research & Development,8012,No,4,23,9,No
+58,Research & Development,14920,No,2,40,16,No
+50,Research & Development,9668,Yes,1,25,13,No
+28,Sales,3417,No,2,8,29,No
+51,Research & Development,11004,No,3,32,21,No
+52,Research & Development,9993,No,1,30,15,No
+47,Research & Development,9576,No,2,24,27,No
+47,Research & Development,8792,No,1,22,4,No
+31,Sales,6121,Yes,3,8,26,No
+48,Research & Development,10072,No,4,24,18,No
+23,Sales,1500,No,1,0,9,Yes
+45,Sales,9148,Yes,2,22,13,No
+57,Human Resources,13376,Yes,3,35,2,No
+59,Research & Development,13407,No,2,37,3,No
+30,Research & Development,6816,No,1,11,6,No
+32,Research & Development,5761,No,4,14,24,No
+44,Research & Development,8639,No,2,26,29,No
+35,Sales,6416,No,4,10,27,No
+49,Research & Development,9341,No,2,29,19,No
+26,Research & Development,2149,No,2,8,28,No
+25,Research & Development,5410,No,2,6,9,Yes
+20,Sales,1911,No,2,1,19,No
+38,Research & Development,6893,Yes,3,17,6,No
+27,Research & Development,1942,No,3,4,17,No
+30,Research & Development,2589,Yes,3,6,4,No
+57,Research & Development,10352,No,1,33,6,No
+53,Research & Development,9907,Yes,3,28,22,No
+54,Research & Development,11344,No,2,30,28,No
+43,Human Resources,6183,No,4,23,2,No
+22,Research & Development,3683,No,2,1,22,No
+50,Research & Development,8642,No,3,27,25,No
+43,Research & Development,7940,No,4,24,20,No
+57,Research & Development,12833,No,1,34,11,No
+38,Research & Development,8010,No,1,20,21,No
+25,Sales,2336,No,4,6,2,Yes
+43,Sales,10034,Yes,4,19,25,No
+37,Research & Development,6227,Yes,2,17,27,No
+46,Research & Development,8677,No,1,21,10,No
+34,Research & Development,5540,No,4,10,12,No
+31,Research & Development,7554,No,2,12,4,No
+23,Sales,1953,No,2,0,20,No
+59,Research & Development,13510,No,1,35,29,No
+50,Research & Development,8610,No,1,25,8,No
+38,Research & Development,8607,No,4,17,1,No
+28,Research & Development,2424,No,1,3,5,No
+45,Research & Development,9065,No,4,25,8,No
+35,Research & Development,8975,No,4,15,24,No
+45,Sales,9320,No,1,23,15,No
+21,Research & Development,2912,No,4,1,1,No
+25,Sales,7150,No,3,7,2,No
+49,Research & Development,10214,No,2,26,5,No
+20,Research & Development,1521,No,2,0,9,No
+47,Research & Development,9822,No,1,23,4,No
+35,Sales,5562,No,3,16,26,No
+18,Research & Development,3854,No,4,0,15,No
+50,Research & Development,11507,No,2,27,19,No
+48,Research & Development,8812,No,2,25,29,No
+53,Research & Development,10427,No,4,31,17,No
+56,Research & Development,12232,Yes,1,34,2,Yes
+49,Sales,9517,Yes,1,25,1,No
+54,Sales,9447,No,1,29,5,No
+22,Research & Development,3182,No,4,0,13,No
+57,Sales,9010,No,3,32,8,No
+57,Research & Development,12341,No,2,37,4,No
+47,Sales,8455,No,1,23,8,No
+52,Research & Development,11132,No,3,32,12,No
+49,Research & Development,9869,Yes,1,25,11,No
+55,Research & Development,9426,Yes,2,30,12,No
+56,Research & Development,13006,No,1,35,1,No
+40,Sales,7324,No,3,18,13,No
+53,Research & Development,11520,No,3,35,6,No
+57,Research & Development,11780,Yes,3,39,10,No
+30,Research & Development,4160,No,3,11,29,No
+20,Sales,3492,Yes,3,2,23,Yes
+25,Research & Development,2463,No,4,4,25,No
+19,Research & Development,2577,No,1,0,14,No
+36,Research & Development,7414,Yes,4,13,15,No
+18,Human Resources,3739,No,1,0,27,No
+29,Research & Development,6052,No,4,6,26,No
+28,Research & Development,4944,No,4,10,10,No
+48,Sales,8198,Yes,3,25,14,No
+28,Research & Development,5405,No,2,6,5,No
+58,Research & Development,14072,No,1,40,3,No
+26,Human Resources,4969,No,2,4,11,Yes
+59,Sales,12593,Yes,2,36,11,No
+42,Research & Development,9815,Yes,1,21,26,No
+28,Human Resources,4356,No,2,3,25,Yes
+19,Research & Development,3360,Yes,3,0,11,No
+31,Research & Development,6184,Yes,2,11,29,No
+43,Sales,8017,Yes,4,18,24,No
+22,Human Resources,3620,No,4,3,18,No
+25,Sales,4731,No,2,7,21,Yes
+22,Research & Development,3688,No,4,0,13,No
+47,Research & Development,9726,No,2,28,8,No
+21,Research & Development,4863,Yes,3,1,3,No
+18,Research & Development,2373,No,2,0,6,No
+37,Sales,7602,No,3,14,14,No
+31,Research & Development,4352,No,1,7,4,No
+42,Sales,6964,No,2,17,2,Yes
+58,Sales,15019,No,1,36,14,No
+54,Research & Development,10249,Yes,2,29,17,No
+41,Sales,6007,No,1,18,21,Yes
+45,Research & Development,7523,No,3,21,10,No
+52,Sales,10519,No,2,30,9,No
+36,Research & Development,10126,No,2,18,3,No
+46,Research & Development,10308,No,4,27,28,No
+27,Sales,5302,No,3,6,21,No
+44,Research & Development,6898,No,1,20,1,No
+28,Human Resources,4883,No,2,7,28,No
+26,Human Resources,5546,No,3,8,23,No
+50,Sales,12782,No,1,29,11,No
+42,Research & Development,6984,Yes,1,19,5,No
+34,Research & Development,5744,No,3,9,29,No
+19,Research & Development,2863,No,1,0,29,No
+28,Research & Development,3514,No,4,8,14,No
+52,Research & Development,11157,Yes,4,31,3,Yes
+38,Sales,6944,Yes,2,17,11,No
+59,Sales,9230,No,1,34,27,No
+56,Research & Development,13018,No,2,35,27,No
+54,Sales,12108,Yes,1,32,12,No
+18,Research & Development,1973,No,1,0,9,No
+20,Sales,1500,Yes,4,2,9,Yes
+42,Human Resources,10156,No,4,21,25,No
+32,Sales,5899,No,1,11,2,No
+54,Human Resources,13520,No,4,35,18,No
+31,Sales,6432,No,1,8,7,No
+24,Sales,2995,No,4,4,15,No
+22,Research & Development,4595,Yes,4,4,12,Yes
+30,Research & Development,4451,No,1,8,18,No
+44,Research & Development,9145,No,1,24,28,No
+23,Sales,2397,Yes,3,0,16,Yes
+52,Research & Development,12018,No,4,34,29,No
+31,Sales,5797,No,2,7,17,No
+31,Research & Development,5169,No,2,9,3,No
+46,Sales,8756,No,3,23,26,No
+55,Human Resources,11688,Yes,3,34,17,No
+36,Research & Development,5990,Yes,3,11,29,No
+52,Research & Development,9826,No,2,30,1,No
+31,Sales,3577,No,4,6,26,No
+23,Research & Development,3277,No,2,3,4,No
+53,Sales,9941,No,2,29,2,No
+50,Research & Development,9918,No,4,27,18,No
+50,Research & Development,8767,No,2,25,2,No
+55,Sales,14985,No,4,36,16,No
+39,Sales,8855,Yes,2,17,27,No
+26,Sales,3320,No,1,1,27,No
+43,Research & Development,9156,Yes,4,24,22,No
+42,Sales,9889,Yes,3,17,27,No
+34,Sales,5408,No,2,9,27,No
+45,Sales,9116,No,1,24,5,No
+29,Research & Development,4544,No,1,6,2,No
+44,Research & Development,9307,No,2,23,19,No
+52,Research & Development,12312,Yes,2,29,22,No
+22,Research & Development,2477,No,1,0,24,Yes
+37,Research & Development,8939,No,2,14,4,No
+46,Research & Development,8722,Yes,3,26,23,No
+20,Research & Development,3333,No,1,0,8,No
+45,Sales,7178,No,3,21,17,No
+57,Research & Development,14481,Yes,4,35,29,No
+53,Research & Development,11343,No,3,33,15,No
+47,Sales,8870,Yes,2,23,23,No
+52,Sales,11729,Yes,4,29,17,No
+33,Human Resources,6806,No,3,10,27,No
+32,Research & Development,4526,Yes,2,12,12,Yes
+21,Research & Development,2085,No,3,0,2,Yes
+49,Research & Development,8386,No,1,27,17,No
+31,Research & Development,6025,No,4,12,7,No
+55,Research & Development,10778,Yes,1,30,26,No
+38,Sales,6561,No,3,16,28,No
+56,Research & Development,12319,Yes,2,38,11,No
+23,Research & Development,2877,No,1,3,25,No
+24,Research & Development,1604,No,4,0,13,No
+32,Sales,5655,No,4,9,28,No
+19,Research & Development,4319,No,2,0,13,Yes
+39,Sales,5223,No,1,18,23,No
+45,Research & Development,9081,No,3,24,26,No
+46,Research & Development,7878,No,3,21,12,No
+27,Research & Development,5051,Yes,4,7,8,No
+25,Research & Development,1638,No,2,1,15,Yes
+42,Sales,9044,Yes,4,24,13,No
+45,Research & Development,7692,No,1,23,11,No
+58,Sales,13976,Yes,3,38,22,No
+56,Sales,12419,Yes,1,35,14,No
+34,Research & Development,5666,Yes,3,12,12,Yes
+24,Research & Development,4624,No,4,6,16,No
+28,Research & Development,5004,Yes,1,10,25,Yes
+55,Research & Development,9875,No,4,33,6,No
+37,Sales,7135,Yes,3,14,16,Yes
+60,Research & Development,14606,No,1,42,2,No
+46,Sales,8195,Yes,2,21,3,No
+43,Research & Development,9842,No,1,22,27,No
+22,Research & Development,3962,Yes,3,0,11,No
+43,Research & Development,7909,No,3,24,7,No
+34,Sales,4083,No,1,9,5,No
+54,Research & Development,13037,No,3,31,20,No
+23,Sales,4203,No,4,0,13,No
+26,Research & Development,2174,Yes,1,2,13,Yes
+46,Research & Development,8643,No,1,27,11,No
+47,Sales,9575,Yes,4,28,24,No
+53,Research & Development,9742,No,4,28,10,No
+40,Sales,5919,Yes,2,19,2,No
+34,Research & Development,6737,No,4,15,25,No
+31,Research & Development,3204,No,4,8,11,No
+33,Sales,3568,Yes,1,9,27,No
+46,Research & Development,10879,Yes,4,26,24,No
+41,Research & Development,6160,No,4,16,22,No
+30,Research & Development,5774,Yes,3,12,9,No
+27,Research & Development,4655,No,3,5,23,No
+48,Sales,11036,Yes,1,27,26,No
+28,Sales,3776,No,3,6,26,No
+26,Research & Development,3673,No,3,4,26,No
+32,Research & Development,5150,No,2,13,27,No
+54,Research & Development,14677,No,3,36,10,No
+37,Research & Development,7480,Yes,2,15,6,No
+43,Research & Development,6216,No,3,18,6,No
+21,Research & Development,2785,Yes,1,1,27,Yes
+32,Research & Development,6156,No,1,10,5,No
+50,Research & Development,11755,No,2,31,5,No
+51,Research & Development,13375,Yes,3,31,26,No
+42,Research & Development,10587,No,3,23,8,No
+55,Research & Development,12213,Yes,3,37,20,No
+30,Research & Development,4073,No,3,6,23,No
+25,Sales,1500,No,1,0,3,No
+21,Sales,2799,Yes,3,0,5,Yes
+26,Sales,3521,No,2,3,22,No
+50,Sales,14424,No,2,31,28,No
+56,Research & Development,11297,No,1,31,2,No
+23,Sales,1500,No,2,5,28,No
+39,Research & Development,7013,No,2,19,29,No
+23,Research & Development,3475,Yes,4,3,1,No
+54,Sales,9673,No,1,31,28,No
+23,Research & Development,2579,No,4,4,19,No
+45,Research & Development,7661,Yes,1,20,21,Yes
+21,Research & Development,3470,Yes,1,2,27,Yes
+49,Sales,9302,No,4,25,10,No
+56,Sales,10953,No,2,34,16,No
+49,Research & Development,11565,Yes,2,29,9,No
+29,Research & Development,4092,Yes,2,8,16,No
+54,Research & Development,11981,No,3,36,15,No
+31,Human Resources,3644,No,4,10,18,No
+50,Research & Development,9117,No,4,27,20,No
+53,Research & Development,12802,No,1,34,17,No
+38,Research & Development,4199,No,3,13,5,No
+44,Research & Development,8295,No,4,21,17,No
+54,Research & Development,12881,No,1,34,15,No
+26,Sales,3727,No,4,6,20,Yes
+18,Human Resources,2788,No,2,0,14,No
+36,Research & Development,5360,No,2,15,28,No
+25,Research & Development,4072,No,1,0,1,No
+56,Research & Development,13621,Yes,3,35,3,No
+55,Research & Development,11743,Yes,1,32,27,No
+34,Research & Development,2914,Yes,2,9,7,Yes
+31,Human Resources,2925,No,1,6,19,Yes
+48,Research & Development,11792,No,3,29,1,No
+37,Sales,9036,No,2,16,25,No
+22,Sales,2856,Yes,2,0,2,Yes
+46,Research & Development,10997,Yes,2,25,7,No
+49,Research & Development,9891,No,4,29,6,No
+21,Research & Development,2273,No,2,0,28,No
+51,Research & Development,9781,Yes,2,26,27,No
+40,Research & Development,8328,Yes,4,19,1,No
+53,Sales,9625,No,4,32,10,No
+54,Sales,12029,No,3,30,21,No
+46,Research & Development,10807,Yes,3,24,18,No
+32,Research & Development,4482,No,4,12,26,No
+33,Sales,3114,No,2,8,10,No
+49,Research & Development,10481,No,3,27,23,No
+20,Research & Development,1715,No,4,0,29,No
+27,Sales,1500,No,3,3,10,No
+40,Sales,9630,No,1,22,6,No
+58,Human Resources,12207,No,4,34,18,No
+50,Research & Development,10608,No,4,31,12,No
+53,Sales,14836,No,3,35,29,No
+26,Research & Development,2947,No,4,1,11,No
+30,Research & Development,4396,No,2,10,1,Yes
+29,Research & Development,5701,Yes,4,11,7,No
+50,Research & Development,8812,Yes,1,27,5,No
+41,Research & Development,7466,No,3,21,3,No
+27,Research & Development,4644,No,2,6,4,No
+50,Sales,8835,No,3,25,12,No
+45,Sales,8399,No,4,23,15,No
+56,Research & Development,15143,No,4,38,6,No
+42,Research & Development,8852,No,1,19,17,No
+23,Sales,4583,Yes,2,4,1,Yes
+56,Research & Development,13215,No,4,36,21,No
+25,Research & Development,4761,No,4,6,26,Yes
+20,Sales,4248,No,2,0,28,No
+52,Research & Development,11997,No,4,34,10,No
+37,Research & Development,8927,No,2,15,24,No
+45,Research & Development,8078,Yes,4,24,1,No
+23,Research & Development,2474,No,3,1,12,No
+49,Research & Development,8406,No,2,27,18,No
+35,Sales,6847,No,3,17,15,No
+60,Sales,14322,Yes,3,40,14,No
+45,Sales,10681,No,2,23,2,No
+58,Research & Development,12904,No,1,40,21,No
+52,Research & Development,10346,No,1,28,26,No
+54,Research & Development,10469,No,1,30,11,No
+21,Research & Development,1614,No,4,0,13,No
+51,Research & Development,8633,No,1,27,5,No
+43,Research & Development,8733,No,1,22,17,No
+34,Research & Development,3782,No,3,12,19,No
+31,Research & Development,5433,No,3,10,27,No
+45,Research & Development,9805,No,2,26,12,No
+26,Sales,3671,No,2,7,23,No
+25,Sales,2127,Yes,4,3,26,Yes
+55,Research & Development,11199,No,2,37,20,No
+50,Sales,12306,No,1,27,10,No
+43,Research & Development,7330,No,4,23,13,No
+50,Research & Development,12489,Yes,1,29,7,No
+31,Research & Development,4900,Yes,4,6,27,No
+49,Research & Development,9063,No,4,25,6,No
+26,Human Resources,2512,No,3,5,19,No
+37,Sales,8231,Yes,2,16,8,Yes
+24,Research & Development,4576,No,4,0,2,No
+34,Research & Development,4739,Yes,1,12,7,Yes
+32,Research & Development,4662,No,1,9,13,Yes
+36,Research & Development,8802,No,4,18,16,No
+38,Sales,7103,Yes,2,15,6,No
+19,Sales,4900,No,1,0,11,Yes
+32,Research & Development,5456,No,3,13,12,No
+54,Research & Development,11551,No,4,30,29,No
+36,Research & Development,4919,Yes,4,14,19,No
+41,Sales,10055,No,2,18,6,No
+22,Sales,1624,Yes,4,0,3,No
+34,Sales,3770,Yes,4,14,28,No
+59,Research & Development,12149,No,3,35,4,No
+41,Research & Development,6813,No,2,16,10,No
+18,Research & Development,4799,No,3,0,4,No
+49,Sales,9373,No,4,26,15,No
+51,Sales,10045,No,1,27,17,No
+34,Research & Development,6852,Yes,2,13,28,No
+19,Research & Development,4404,No,3,0,13,No
+53,Sales,11384,Yes,4,32,23,No
+28,Research & Development,4587,No,2,3,14,No
+57,Research & Development,12362,No,2,33,28,No
+33,Research & Development,5225,No,4,11,8,No
+34,Sales,6793,No,2,15,16,No
+52,Research & Development,10374,No,1,28,3,No
+23,Research & Development,1500,No,3,0,10,No
+19,Sales,3956,No,1,0,17,No
+50,Research & Development,8397,No,3,27,20,No
+57,Sales,12865,No,2,32,2,No
+60,Research & Development,14285,No,3,38,20,No
+23,Research & Development,2948,No,2,2,29,Yes
+24,Research & Development,1581,No,3,0,2,Yes
+32,Research & Development,4748,No,1,9,5,No
+48,Sales,10627,No,2,27,4,No
+57,Sales,14032,No,4,38,26,No
+53,Research & Development,11804,No,1,32,28,No
+34,Research & Development,6211,No,4,9,10,No
+57,Research & Development,12191,No,3,37,21,No
+29,Human Resources,3901,No,2,4,22,No
+23,Sales,1500,Yes,3,0,24,Yes
+36,Research & Development,6776,No,2,12,11,Yes
+21,Research & Development,2964,No,3,1,6,No
+47,Research & Development,8441,No,1,23,9,No
+60,Research & Development,14254,No,2,37,29,No
+22,Research & Development,3330,No,2,0,25,No
+23,Research & Development,1500,No,4,2,9,No
+25,Research & Development,3388,No,4,3,4,No
+25,Sales,1500,Yes,2,0,5,No
+41,Sales,8260,No,3,16,27,No
+42,Sales,10247,No,4,17,11,No
+58,Sales,13078,Yes,2,40,28,No
+37,Research & Development,7909,No,1,19,11,No
+57,Research & Development,13119,No,4,39,22,No
+50,Research & Development,9921,Yes,3,25,2,No
+54,Research & Development,12513,Yes,2,33,8,No
+26,Research & Development,5165,No,4,4,25,No
+37,Research & Development,5795,No,4,16,11,No
+57,Research & Development,15306,No,1,39,26,No
+50,Research & Development,8382,No,2,25,3,No
+27,Sales,4513,No,4,6,6,No
+54,Human Resources,13410,No,1,34,19,No
+51,Research & Development,12596,No,2,33,16,No
+24,Research & Development,3054,Yes,3,6,21,Yes
+20,Research & Development,1658,Yes,1,0,26,No
+29,Sales,3345,No,2,5,4,No
+38,Research & Development,7759,No,2,19,11,Yes
+24,Sales,4436,No,1,2,6,No
+19,Sales,1500,No,3,0,15,No
+22,Human Resources,3060,No,3,0,8,No
+31,Sales,6312,No,2,11,8,No
+34,Research & Development,5690,Yes,2,9,9,No
+31,Research & Development,5580,Yes,4,9,14,No
+37,Sales,9362,No,2,18,24,No
+48,Research & Development,9805,Yes,1,24,10,No
+28,Research & Development,4928,No,1,5,25,No
+37,Research & Development,6536,Yes,2,12,24,No
+49,Research & Development,11372,No,1,24,22,No
+20,Research & Development,1500,No,2,0,5,No
+58,Sales,13839,No,2,35,7,No
+60,Research & Development,12827,No,2,38,1,No
+30,Sales,4683,No,3,9,16,No
+56,Research & Development,11977,No,2,38,27,No
+28,Research & Development,1500,Yes,1,4,27,No
+57,Sales,12402,No,1,37,5,No
+46,Research & Development,9515,No,4,28,14,No
+28,Research & Development,3933,No,1,3,16,No
+20,Research & Development,1500,Yes,2,0,29,Yes
+34,Sales,8698,Yes,2,16,21,No
+50,Sales,10946,Yes,4,29,8,No
+27,Research & Development,3043,No,3,3,10,No
+40,Research & Development,6409,No,3,17,21,No
+23,Research & Development,1555,No,2,0,27,No
+36,Research & Development,5624,No,4,16,18,No
+19,Sales,1847,Yes,3,0,10,No
+60,Research & Development,13707,No,4,40,6,No
+39,Sales,6487,No,2,15,6,No
+54,Research & Development,9203,No,1,30,5,No
+23,Research & Development,3021,No,2,3,2,Yes
+25,Research & Development,2828,Yes,4,5,28,Yes
+25,Research & Development,2692,No,1,0,27,Yes
+42,Research & Development,9498,No,3,17,11,No
+55,Research & Development,13610,No,1,37,7,No
+44,Research & Development,8844,No,4,24,17,No
+38,Sales,6150,Yes,4,20,27,No
+58,Sales,11442,No,3,38,16,No
+25,Research & Development,1500,No,2,1,14,No
+25,Research & Development,4211,No,3,3,25,No
+46,Research & Development,8582,Yes,2,25,28,No
+54,Sales,12375,Yes,3,35,29,No
+29,Research & Development,4554,No,1,10,3,No
+29,Research & Development,4009,No,2,5,12,No
+40,Research & Development,9222,No,4,18,25,No
+51,Sales,10918,No,1,33,5,No
+30,Research & Development,4891,No,3,10,29,No
+53,Human Resources,9932,Yes,2,30,23,No
+40,Research & Development,8589,No,3,18,21,No
+48,Research & Development,8269,Yes,3,25,20,No
+45,Sales,7300,No,4,22,4,No
+38,Sales,6435,Yes,3,20,15,No
+41,Research & Development,5570,Yes,1,17,29,Yes
+60,Sales,13705,No,3,38,11,No
+35,Research & Development,10343,No,3,17,24,No
+58,Sales,10546,No,2,33,18,No
+52,Sales,12042,No,1,30,7,No
+25,Research & Development,4481,No,4,6,9,No
+55,Sales,9578,Yes,3,30,29,No
+34,Research & Development,6648,Yes,2,16,5,No
+25,Research & Development,3340,No,2,4,3,No
+28,Research & Development,4471,No,4,10,4,No
+23,Research & Development,4817,No,3,0,4,No
+32,Research & Development,2453,No,4,8,16,No
+22,Sales,4077,No,1,4,1,Yes
+41,Research & Development,8778,No,1,21,29,No
+60,Research & Development,11884,No,2,36,18,No
+59,Research & Development,13599,No,4,39,21,No
+58,Research & Development,13633,No,3,36,12,No
+28,Research & Development,4363,No,1,6,13,No
+27,Research & Development,3561,No,4,2,3,No
+47,Research & Development,10051,Yes,1,24,10,No
+59,Research & Development,9862,No,2,35,15,No
+53,Sales,14074,Yes,3,35,3,No
+26,Sales,5794,No,1,2,26,No
+49,Sales,11517,No,2,28,15,No
+39,Research & Development,9596,No,1,21,3,No
+37,Research & Development,6130,No,4,19,9,No
+39,Research & Development,6838,No,3,16,19,No
+41,Sales,6006,Yes,1,16,20,Yes
+57,Sales,12435,Yes,4,38,5,No
+52,Sales,12620,Yes,4,32,11,No
+19,Sales,1535,No,1,0,15,No
+50,Research & Development,9344,No,3,25,24,No
+31,Sales,3290,Yes,2,11,10,No
+32,Sales,4830,Yes,2,9,20,Yes
+43,Research & Development,8488,No,1,21,8,No
+60,Sales,12574,No,1,39,17,No
+20,Sales,1636,No,4,0,1,No
+40,Sales,10644,No,2,21,17,No
+28,Sales,1888,No,1,3,17,No
+57,Research & Development,10199,No,4,32,24,No
+37,Sales,6849,No,1,19,13,No
+54,Research & Development,13179,No,4,33,5,No
+55,Research & Development,15102,Yes,4,36,21,No
+22,Sales,3179,No,1,1,22,No
+50,Human Resources,10039,No,4,30,6,No
+51,Sales,9547,No,3,27,26,No
+53,Sales,11898,Yes,4,29,29,No
+60,Sales,12607,No,3,40,13,No
+50,Sales,12084,Yes,1,28,1,No
+53,Research & Development,13160,No,3,32,21,No
+48,Research & Development,9864,No,2,26,6,No
+30,Research & Development,4675,Yes,3,5,3,No
+54,Sales,11800,No,3,30,19,No
+48,Sales,12765,Yes,3,30,21,No
+47,Sales,7958,Yes,4,24,4,No
+59,Research & Development,13717,No,2,35,4,No
+49,Sales,10170,Yes,4,29,8,No
+32,Sales,4099,Yes,1,9,9,Yes
+30,Research & Development,5983,No,1,12,15,No
+32,Sales,6163,No,3,14,1,No
+25,Research & Development,2435,No,2,4,22,No
+21,Research & Development,1500,No,3,0,21,Yes
+50,Research & Development,8369,No,4,25,26,No
+51,Research & Development,11803,No,3,27,25,No
+25,Research & Development,5695,No,3,3,10,No
+34,Research & Development,6640,No,4,12,18,Yes
+57,Sales,14843,No,3,39,20,No
+53,Research & Development,11400,No,4,34,20,No
+43,Sales,8567,Yes,4,22,1,No
+59,Research & Development,13479,Yes,4,38,22,No
+32,Sales,4282,No,4,11,26,Yes
+54,Research & Development,10272,No,1,32,10,No
+58,Sales,12697,No,4,36,20,No
+43,Research & Development,8276,No,4,22,6,No
+24,Research & Development,1784,No,3,2,27,Yes
+30,Sales,6324,No,1,12,5,No
+40,Sales,6384,No,2,15,7,No
+30,Research & Development,5966,Yes,4,8,10,No
+21,Research & Development,2774,No,1,1,15,Yes
+25,Sales,3260,No,2,4,15,Yes
+59,Research & Development,13293,No,1,38,22,No
+34,Research & Development,6214,Yes,4,14,22,No
+42,Research & Development,7298,No,3,20,1,No
+36,Research & Development,5098,Yes,1,11,11,Yes
+52,Research & Development,10959,No,4,27,25,No
+22,Sales,4116,No,1,3,9,No
+30,Research & Development,6003,No,4,7,21,No
+43,Human Resources,5788,Yes,3,19,10,Yes
+52,Sales,10708,Yes,4,31,23,No
+37,Research & Development,5923,No,1,14,18,No
+48,Sales,9426,No,2,24,5,No
+52,Research & Development,11477,Yes,1,34,13,No
+45,Research & Development,8604,No,2,24,23,No
+53,Research & Development,13240,Yes,4,35,5,No
+58,Research & Development,11954,No,1,33,17,No
+27,Sales,2500,Yes,4,5,29,Yes
+36,Research & Development,8581,No,3,16,5,No
+27,Sales,6216,No,1,9,13,No
+35,Research & Development,6291,No,4,16,4,No
+18,Sales,3498,Yes,2,0,20,Yes
+47,Research & Development,8058,Yes,4,23,25,No
+28,Research & Development,4691,Yes,2,3,18,No
+53,Sales,11479,Yes,2,33,12,No
+48,Sales,9377,Yes,1,28,2,No
+32,Research & Development,4292,Yes,1,8,8,No
+37,Research & Development,6901,No,3,19,25,No
+46,Research & Development,9451,No,4,24,11,No
+35,Sales,6350,No,2,13,2,No
+26,Research & Development,3663,No,4,4,20,No
+19,Sales,1832,No,4,0,7,No
+41,Sales,4547,No,4,23,4,No
+40,Human Resources,8211,No,4,20,1,No
+51,Research & Development,7785,No,2,27,5,No
+23,Research & Development,3633,Yes,1,3,28,Yes
+20,Sales,4417,No,2,2,19,No
+49,Research & Development,10669,Yes,4,28,29,No
+49,Research & Development,8753,No,3,24,26,No
+52,Research & Development,10124,Yes,3,28,29,No
+18,Research & Development,2340,No,4,0,20,No
+46,Sales,9121,Yes,4,26,1,No
+59,Sales,12719,No,1,39,28,No
+50,Research & Development,10071,Yes,4,31,13,No
+38,Sales,9246,No,2,19,9,No
+38,Research & Development,7521,No,4,18,23,No
+35,Research & Development,6448,Yes,1,10,11,No
+20,Research & Development,2200,No,1,0,11,No
+48,Research & Development,10147,No,1,27,11,No
+41,Research & Development,7896,Yes,4,20,9,No
+40,Sales,9215,Yes,1,22,11,Yes
+58,Research & Development,13852,Yes,3,37,11,No
+49,Research & Development,10628,No,4,28,8,No
+59,Research & Development,11491,Yes,2,35,23,No
+21,Sales,2124,Yes,3,2,23,Yes
+58,Research & Development,14011,Yes,2,34,17,No
+42,Research & Development,8044,No,2,21,9,No
+35,Research & Development,6911,No,2,17,14,No
+41,Research & Development,9298,No,2,18,13,No
+19,Research & Development,3805,No,1,0,14,No
+58,Human Resources,12381,No,2,33,14,No
+45,Sales,8461,No,2,23,7,Yes
+19,Research & Development,5324,No,4,0,29,No
+57,Research & Development,13612,No,3,38,20,No
+37,Research & Development,8196,No,2,18,10,No
+23,Research & Development,2295,No,2,0,11,No
+45,Research & Development,7523,No,1,24,21,No
+20,Research & Development,1500,No,2,0,20,No
+41,Sales,8588,No,3,20,10,No
+50,Research & Development,10250,Yes,4,26,10,No
+21,Sales,2212,Yes,4,0,24,No
+52,Sales,8654,No,4,27,3,No
+43,Research & Development,7770,No,1,25,12,No
+31,Research & Development,3787,Yes,3,6,21,Yes
+27,Research & Development,2153,Yes,4,5,1,Yes
+18,Sales,3579,Yes,1,0,28,No
+26,Sales,4163,No,1,1,16,No
+30,Sales,8975,Yes,4,11,9,No
+55,Research & Development,13074,No,2,34,10,No
+40,Research & Development,6269,No,4,16,11,No
+26,Sales,3134,Yes,4,6,8,No
+49,Research & Development,5078,No,2,24,22,Yes
+37,Research & Development,5986,Yes,4,15,9,No
+53,Sales,10968,No,3,31,15,No
+50,Research & Development,12061,No,1,30,1,No
+58,Research & Development,14154,No,3,39,3,No
+48,Research & Development,9646,No,3,23,22,No
+22,Sales,3876,Yes,3,4,12,No
+41,Research & Development,9733,No,3,23,16,No
+36,Sales,9277,Yes,2,18,10,No
+52,Sales,10462,No,2,33,19,No
+24,Human Resources,2231,Yes,1,1,26,No
+38,Sales,6434,No,4,20,17,No
+53,Research & Development,13962,No,4,34,15,No
+44,Human Resources,9936,No,3,21,12,No
+19,Research & Development,3683,Yes,2,1,21,Yes
+53,Sales,10302,No,1,33,14,No
+33,Sales,5228,No,4,9,3,No
+47,Research & Development,8378,Yes,2,22,14,No
+46,Sales,9597,Yes,4,25,28,No
+45,Research & Development,7874,No,3,20,27,No
+35,Research & Development,5924,Yes,1,10,14,No
+35,Research & Development,4826,Yes,3,10,11,Yes
+22,Research & Development,4365,No,1,3,29,No
+42,Research & Development,8950,No,3,22,5,No
+30,Human Resources,4108,No,1,7,14,Yes
+35,Research & Development,7126,No,3,17,3,No
+25,Research & Development,3371,No,3,5,16,No
+50,Sales,11597,No,1,29,10,No
+57,Research & Development,11134,Yes,2,32,20,No
+34,Research & Development,5374,No,1,9,17,No
+36,Sales,6509,No,4,16,9,No
+38,Research & Development,4638,Yes,1,14,17,No
+21,Research & Development,3587,No,2,0,16,No
+50,Sales,10190,No,3,32,22,No
+55,Research & Development,12835,Yes,2,34,16,No
+39,Research & Development,7484,No,2,16,20,No
+20,Research & Development,1500,No,2,0,13,No
+32,Research & Development,3326,Yes,4,7,3,No
+24,Human Resources,2163,No,3,1,23,No
+53,Sales,9355,No,4,28,12,No
+52,Sales,9762,Yes,4,31,3,No
+34,Research & Development,6468,No,1,11,11,Yes
+34,Research & Development,5573,No,4,12,23,No
+54,Research & Development,11363,No,2,30,4,No
+21,Research & Development,1983,Yes,2,0,8,Yes
+51,Research & Development,10426,Yes,2,27,18,No
+59,Sales,11119,Yes,3,34,3,No
+37,Research & Development,7228,No,3,17,23,No
+50,Research & Development,10198,No,1,25,16,No
+48,Sales,10954,Yes,4,30,2,No
+56,Research & Development,12031,No,2,36,12,No
+19,Sales,1500,Yes,3,0,16,No
+48,Research & Development,9981,No,2,26,4,No
+34,Human Resources,7114,No,2,15,4,No
+54,Research & Development,10870,No,3,31,11,No
+54,Research & Development,10817,No,3,33,23,No
+30,Sales,4831,Yes,2,6,14,Yes
+42,Sales,10238,No,2,17,17,No
+39,Research & Development,7737,No,1,20,13,Yes
+41,Research & Development,8224,No,3,19,2,No
+53,Research & Development,12753,No,1,35,9,No
+46,Research & Development,6140,Yes,1,24,15,Yes
+50,Research & Development,9929,No,2,26,23,No
+47,Research & Development,7812,Yes,3,22,7,No
+28,Sales,5282,Yes,1,4,1,Yes
+43,Research & Development,8635,No,2,23,7,No
+34,Research & Development,5207,Yes,3,13,27,Yes
+36,Research & Development,5318,No,3,11,20,No
+22,Research & Development,2700,No,4,0,12,No
+25,Sales,1828,No,3,0,12,No
+32,Research & Development,6077,Yes,2,13,11,Yes
+30,Research & Development,3675,No,3,10,27,No
+45,Research & Development,8110,No,4,21,3,No
+30,Research & Development,6231,Yes,3,10,27,No
+28,Human Resources,5983,No,2,4,10,No
+36,Research & Development,8108,Yes,1,17,25,No
+42,Research & Development,9546,No,2,24,18,No
+60,Human Resources,13721,No,4,35,12,No
+39,Research & Development,9043,No,3,19,25,No
+33,Research & Development,8417,Yes,3,14,27,No
+31,Sales,6879,No,1,11,16,Yes
+37,Sales,7679,No,3,19,3,No
+57,Research & Development,12050,No,3,33,28,No
+33,Research & Development,4955,No,2,8,23,No
+28,Research & Development,5663,No,3,10,13,No
+43,Sales,8620,No,1,21,11,No
+51,Research & Development,10241,No,1,31,1,No
+58,Research & Development,9776,No,4,35,26,No
+30,Research & Development,3654,No,2,7,12,No
+56,Research & Development,9309,Yes,4,33,1,No
+54,Sales,12662,Yes,3,36,3,Yes
+34,Research & Development,6985,No,4,16,17,No
+32,Research & Development,2449,No,3,7,24,No
+29,Research & Development,6406,No,2,11,3,Yes
+31,Research & Development,6060,Yes,4,9,26,No
+56,Research & Development,12415,Yes,4,35,9,No
+31,Research & Development,7301,No,4,10,3,No
+39,Sales,10626,No,4,21,17,No
+58,Research & Development,11973,Yes,2,39,5,No
+47,Sales,10744,Yes,3,25,5,Yes
+23,Research & Development,4429,No,4,5,3,No
+21,Research & Development,3002,Yes,4,0,21,No
+27,Research & Development,4461,No,2,3,15,No
+55,Sales,10597,No,4,32,15,No
+27,Research & Development,2629,No,3,3,8,No
+31,Research & Development,4028,No,1,9,7,No
+41,Sales,6634,No,3,18,10,No
+39,Research & Development,8262,No,1,21,16,No
+21,Research & Development,1500,No,4,0,10,Yes
+26,Research & Development,3205,No,2,7,13,Yes
+60,Sales,14673,Yes,1,41,4,No
+36,Research & Development,5495,Yes,3,11,1,Yes
+29,Sales,4360,No,1,5,24,No
+53,Research & Development,10033,Yes,3,35,21,No
+38,Research & Development,5199,No,4,13,28,No
+53,Sales,10513,No,3,31,21,No
+24,Research & Development,3099,Yes,2,2,24,Yes
+38,Research & Development,7396,No,4,20,27,No
+52,Research & Development,11180,No,1,27,18,No
+51,Research & Development,9710,No,4,26,28,No
+47,Human Resources,8960,Yes,3,23,25,No
+37,Research & Development,7556,No,1,18,11,No
+53,Research & Development,12030,No,4,31,19,No
+34,Research & Development,5574,No,2,13,19,No
+46,Human Resources,10847,No,4,25,20,No
+41,Research & Development,8372,No,4,19,18,No
+30,Research & Development,4645,No,1,7,25,No
+26,Sales,3390,No,4,3,2,No
+40,Research & Development,9004,Yes,3,21,2,No
+31,Research & Development,5398,Yes,1,6,21,No
+40,Research & Development,8955,Yes,2,19,6,No
+48,Sales,9951,No,3,25,8,No
+52,Sales,11392,Yes,1,28,15,No
+51,Sales,11322,Yes,1,31,13,No
+39,Research & Development,8203,No,2,15,20,No
+20,Sales,3028,No,3,2,18,No
+25,Research & Development,1500,No,4,5,26,Yes
+49,Sales,11385,Yes,4,26,15,No
+43,Research & Development,7949,Yes,4,19,8,No
+53,Sales,8935,Yes,1,28,9,No
+39,Research & Development,7302,No,3,18,9,No
+37,Research & Development,6759,No,4,19,26,No
+28,Sales,6980,No,3,7,6,No
+20,Research & Development,3097,No,2,0,3,Yes
+24,Research & Development,2298,No,1,6,18,Yes
+47,Sales,10995,No,4,28,18,No
+42,Research & Development,7902,Yes,2,21,23,No
+28,Research & Development,6760,No,4,7,6,No
+33,Sales,4597,No,3,12,29,No
+45,Research & Development,6244,No,1,23,27,No
+34,Research & Development,5939,No,1,12,23,No
+34,Sales,5442,No,3,12,28,No
+29,Research & Development,4240,Yes,2,8,10,Yes
+45,Sales,5531,No,4,20,21,No
+56,Research & Development,12812,No,2,35,10,No
+29,Sales,6188,No,2,6,26,Yes
+30,Research & Development,2169,No,2,7,5,No
+38,Research & Development,8665,No,3,17,23,No
+26,Research & Development,2658,Yes,1,3,14,No
+40,Research & Development,10079,No,2,17,19,No
+56,Research & Development,12823,Yes,4,35,25,No
+45,Research & Development,8995,No,1,24,22,No
+25,Research & Development,4666,Yes,2,3,10,No
+26,Sales,4531,No,2,5,27,No
+21,Sales,1789,Yes,2,0,20,Yes
+59,Research & Development,14272,No,2,39,7,No
+32,Research & Development,5807,No,1,14,10,No
+30,Research & Development,2874,Yes,4,9,22,No
+54,Sales,13058,Yes,4,29,20,No
+31,Research & Development,5161,No,1,11,6,No
+28,Research & Development,4009,No,4,8,12,Yes
+29,Sales,5706,Yes,2,10,14,Yes
+35,Research & Development,3428,No,4,10,9,No
+20,Sales,1500,Yes,2,1,10,Yes
+45,Sales,8620,Yes,2,24,1,No
+36,Research & Development,6076,No,3,15,19,No
+59,Research & Development,12946,No,2,37,24,No
+51,Research & Development,12527,No,4,31,19,No
+34,Human Resources,4731,Yes,4,10,3,Yes
+48,Research & Development,9811,No,3,24,27,No
+52,Research & Development,11902,No,3,31,21,No
+26,Sales,1759,No,4,2,25,No
+24,Research & Development,4454,No,4,6,13,No
+23,Sales,2209,Yes,1,3,2,No
+19,Research & Development,3777,Yes,1,0,6,Yes
+31,Research & Development,5566,Yes,3,9,6,No
+52,Human Resources,11760,No,4,33,2,No
+51,Research & Development,8172,Yes,1,26,2,No
+34,Research & Development,5159,Yes,4,9,9,No
+38,Research & Development,6620,No,4,18,21,No
+50,Sales,12027,No,3,31,14,No
+57,Research & Development,12157,No,3,35,11,No
+30,Research & Development,3765,No,3,8,2,No
+46,Research & Development,10611,Yes,1,25,29,No
+43,Research & Development,8966,No,2,20,29,No
+44,Sales,7668,Yes,4,21,7,No
+52,Research & Development,11734,No,3,28,6,No
+51,Research & Development,9422,No,3,26,28,No
+35,Sales,5209,No,3,11,27,No
+50,Research & Development,11329,No,2,31,22,No
+20,Human Resources,2157,Yes,4,2,22,No
+32,Research & Development,3930,No,1,7,23,Yes
+27,Research & Development,3147,No,3,3,21,No
+29,Research & Development,6016,No,4,6,18,No
+56,Sales,14380,No,3,36,25,No
+36,Sales,5549,Yes,3,12,26,Yes
+21,Research & Development,5273,No,4,3,16,No
+39,Sales,6928,No,4,16,7,No
+20,Research & Development,2957,Yes,2,0,17,No
+24,Research & Development,3560,No,1,0,26,Yes
+34,Sales,5930,No,4,11,5,No
+36,Research & Development,9878,No,3,16,26,No
+27,Research & Development,3632,No,4,3,13,No
+45,Research & Development,7223,No,2,22,18,Yes
+39,Research & Development,9387,No,3,19,1,No
+23,Research & Development,2846,No,3,3,20,No
+53,Research & Development,11095,No,2,32,23,Yes
+23,Research & Development,1500,No,3,1,7,No
+33,Sales,7341,No,2,13,6,No
+25,Sales,4042,Yes,4,2,15,No
+58,Sales,13539,Yes,1,36,3,No
+30,Research & Development,6754,Yes,4,11,18,No
+55,Research & Development,13489,Yes,3,32,26,No
+59,Research & Development,13925,Yes,1,41,10,No
+27,Research & Development,4185,No,1,2,21,No
+19,Research & Development,1607,No,4,0,2,No
+18,Research & Development,2075,No,3,0,9,No
+25,Research & Development,4048,No,1,1,28,Yes
+35,Sales,7169,No,4,15,17,No
+25,Research & Development,1500,Yes,1,2,24,No
+59,Sales,14134,No,2,40,11,No
+38,Human Resources,7321,Yes,2,18,11,No
+54,Research & Development,11598,No,3,36,21,No
+18,Sales,3021,No,2,0,16,No
+23,Sales,2295,Yes,4,1,19,No
+37,Research & Development,5935,No,4,19,18,No
+24,Human Resources,2287,No,2,4,19,No
+25,Research & Development,5183,No,3,2,28,No
+19,Research & Development,1500,Yes,1,0,25,Yes
+29,Research & Development,4727,No,2,7,17,No
+50,Research & Development,11912,No,1,31,12,No
+52,Sales,11667,No,4,30,21,No
+39,Research & Development,6629,Yes,1,20,18,Yes
+25,Sales,3234,No,4,4,24,No
+37,Research & Development,7149,No,3,16,22,No
+44,Research & Development,10460,No,3,25,3,No
+24,Research & Development,1726,No,2,0,22,No
+35,Sales,4464,No,3,12,17,No
+53,Research & Development,13503,No,2,35,3,No
+35,Research & Development,7746,No,4,14,27,No
+38,Research & Development,8544,No,4,20,6,No
+53,Sales,10169,No,2,30,24,No
+46,Sales,9988,Yes,4,25,12,No
+24,Research & Development,3751,Yes,4,4,27,No
+44,Human Resources,10505,Yes,1,25,24,No
+57,Research & Development,11921,Yes,1,39,5,No
+27,Research & Development,4880,Yes,1,8,17,No
+56,Research & Development,11829,Yes,1,34,23,No
+43,Sales,6768,No,1,20,26,No
+46,Research & Development,9479,Yes,4,24,9,Yes
+32,Sales,6182,Yes,4,13,14,No
+20,Human Resources,2008,No,1,0,26,No
+19,Research & Development,2975,Yes,4,0,27,No
+46,Research & Development,6677,No,2,21,23,No
+60,Research & Development,14196,Yes,2,42,13,No
+43,Research & Development,10018,No,3,25,11,No
+33,Research & Development,7041,Yes,3,15,21,No
+51,Research & Development,11352,No,1,27,17,No
+58,Sales,11699,No,4,38,8,No
+27,Human Resources,2651,No,2,7,14,Yes
+22,Sales,2787,No,2,0,16,No
+58,Research & Development,12846,No,2,35,28,No
+19,Research & Development,5044,Yes,4,0,2,Yes
+56,Sales,13040,Yes,1,35,17,No
+24,Human Resources,2291,No,1,3,25,No
+22,Research & Development,4027,No,3,2,3,No
+29,Human Resources,3725,No,4,8,23,No
+31,Sales,3517,No,2,10,16,No
+32,Research & Development,8991,No,1,12,6,No
+19,Research & Development,2891,Yes,1,0,1,Yes
+54,Research & Development,12038,No,2,31,29,No
+53,Research & Development,11576,No,4,30,4,No
+47,Research & Development,12794,No,4,29,25,No
+57,Sales,12361,Yes,2,34,15,No
+58,Research & Development,14601,No,2,38,8,No
+60,Research & Development,11627,No,1,37,14,No
+34,Sales,3349,No,4,9,7,No
+44,Research & Development,10652,Yes,4,23,3,No
+50,Research & Development,13230,No,1,32,26,No
+46,Research & Development,9553,No,2,23,10,No
+52,Research & Development,11731,No,1,32,22,No
+47,Research & Development,10259,Yes,1,27,9,No
+34,Sales,5034,No,4,12,8,No
+42,Research & Development,9946,No,2,20,9,No
+26,Sales,5531,No,4,8,5,No
+58,Sales,13467,No,2,37,13,No
+56,Research & Development,12751,No,1,35,9,No
+44,Sales,9917,Yes,1,22,2,No
+50,Research & Development,10666,No,2,27,15,No
+32,Research & Development,7314,Yes,2,14,1,No
+34,Research & Development,5577,Yes,2,16,14,Yes
+40,Sales,8432,Yes,1,19,7,Yes
+29,Research & Development,6525,No,1,5,28,Yes
+18,Research & Development,1878,No,1,0,21,No
+35,Research & Development,7105,No,3,17,8,No
+49,Research & Development,11410,No,3,28,28,No
+29,Sales,6169,No,1,9,9,No
+47,Human Resources,11369,Yes,1,29,22,No
+43,Research & Development,5599,No,3,18,15,No
+36,Sales,6742,No,1,13,3,No
+49,Research & Development,8080,Yes,2,25,27,No
+54,Sales,9630,No,1,29,24,No
+58,Research & Development,12958,Yes,4,35,17,No
+50,Sales,10545,No,2,30,24,No
+21,Research & Development,4312,No,2,3,6,No
+32,Sales,10198,No,1,14,25,No
+40,Research & Development,9033,No,2,20,16,No
+21,Research & Development,3367,Yes,3,0,22,No
+35,Research & Development,4785,No,3,12,28,No
+23,Research & Development,2848,Yes,4,4,8,No
+41,Human Resources,7104,No,1,21,21,No
+25,Research & Development,1861,Yes,4,0,15,No
+29,Human Resources,3710,No,3,9,25,No
+31,Research & Development,5348,No,2,13,13,Yes
+59,Sales,13450,Yes,4,40,27,No
+37,Research & Development,6059,No,4,17,2,No
+41,Research & Development,6397,No,3,20,15,No
+57,Research & Development,10946,Yes,4,36,16,No
+18,Research & Development,3045,No,3,0,10,No
+29,Research & Development,5652,No,3,11,8,No
+36,Research & Development,8491,Yes,1,17,26,No
+56,Research & Development,13833,No,4,36,28,No
+49,Sales,8811,No,1,24,18,No
+47,Research & Development,10864,No,2,27,20,No
+34,Research & Development,4691,No,1,14,28,No
+54,Sales,13920,No,3,31,24,No
+25,Sales,5334,Yes,3,5,5,Yes
+35,Sales,5042,Yes,3,10,1,No
+33,Sales,4464,No,2,12,20,No
+18,Sales,2956,Yes,3,0,21,Yes
+21,Research & Development,1500,No,2,0,1,No
+51,Human Resources,9125,No,3,27,24,No
+58,Research & Development,13199,No,4,35,2,No
+28,Research & Development,5111,No,1,9,14,No
+21,Research & Development,2191,No,3,1,10,Yes
+24,Research & Development,4201,Yes,4,2,8,Yes
+20,Research & Development,1500,No,2,0,19,Yes
+52,Research & Development,11522,No,1,31,15,No
+20,Sales,1903,No,1,0,27,Yes
+47,Research & Development,9043,Yes,2,27,16,Yes
+52,Sales,11736,No,2,31,24,No
+27,Sales,2149,No,3,3,13,No
+27,Research & Development,6742,Yes,2,7,9,No
+29,Research & Development,3478,No,4,6,10,No
+50,Research & Development,11888,Yes,1,25,15,No
+58,Research & Development,12107,Yes,1,39,20,No
+50,Sales,10227,Yes,1,25,15,Yes
+29,Sales,3581,No,3,9,26,No
+48,Research & Development,9291,No,1,30,26,No
+48,Sales,9412,No,2,24,8,No
+36,Research & Development,8353,No,3,18,11,No
+23,Sales,1500,Yes,1,0,26,Yes
+31,Human Resources,7281,No,4,12,14,No
+53,Sales,10223,No,2,31,2,No
+40,Sales,8537,No,1,21,12,No
+23,Research & Development,2956,Yes,3,0,20,Yes
+57,Sales,12734,No,2,34,6,No
+40,Research & Development,4543,No,1,15,10,No
+33,Research & Development,6962,No,3,9,17,No
+19,Research & Development,3174,Yes,4,0,16,No
+42,Sales,6749,No,1,17,14,No
+41,Sales,6311,Yes,1,18,11,No
+24,Sales,1867,No,3,5,5,No
+54,Research & Development,10666,No,1,35,3,No
+39,Human Resources,7634,Yes,3,16,14,No
+21,Sales,2371,No,2,1,5,No
+26,Research & Development,1702,No,2,2,29,No
+29,Sales,3828,Yes,1,7,29,No
+50,Research & Development,13337,No,1,32,2,No
+50,Research & Development,9103,Yes,4,25,13,No
+53,Research & Development,9639,Yes,3,28,9,No
+44,Sales,10841,No,4,24,28,No
+57,Sales,13414,No,1,37,1,No
+31,Sales,5353,No,4,10,16,No
+43,Research & Development,7091,No,3,19,27,No
+45,Sales,8197,No,1,27,27,No
+33,Research & Development,5015,No,3,14,12,No
+37,Research & Development,5843,No,4,14,13,Yes
+48,Sales,9796,No,2,27,13,No
+55,Research & Development,12447,No,2,34,29,No
+57,Research & Development,12122,No,4,32,17,No
+30,Research & Development,4448,No,2,6,14,No
+48,Sales,11164,Yes,4,30,4,No
+50,Sales,9971,No,3,31,8,No
+58,Research & Development,10554,No,1,38,2,Yes
+45,Research & Development,8035,No,1,22,6,No
+26,Research & Development,2755,No,1,5,19,No
+49,Sales,8997,Yes,1,26,3,No
+25,Research & Development,3851,No,2,6,24,No
+34,Human Resources,4648,Yes,4,13,4,No
+39,Research & Development,6487,Yes,3,19,21,Yes
+49,Sales,10780,No,2,30,20,No
+25,Sales,4319,No,3,6,6,No
+48,Research & Development,9273,No,4,27,11,No
+24,Research & Development,3378,No,1,1,13,No
+34,Research & Development,5317,No,2,11,26,No
+23,Research & Development,1500,No,4,0,3,No
+19,Research & Development,2549,Yes,1,0,6,No
+32,Research & Development,7559,No,3,10,11,No
+59,Sales,13170,Yes,2,41,28,No
+42,Research & Development,10339,No,2,23,20,No
+48,Research & Development,11713,No,1,27,6,No
+27,Research & Development,5418,No,3,4,20,No
+26,Sales,3473,Yes,1,7,8,No
+56,Sales,15278,No,3,37,13,Yes
+49,Research & Development,9640,No,1,25,10,No
+39,Research & Development,6955,Yes,2,17,18,Yes
+29,Human Resources,3624,No,2,5,8,No
+55,Research & Development,13582,No,4,37,28,No
+38,Sales,6201,No,2,13,13,No
+20,Research & Development,2288,No,1,0,7,No
+54,Sales,12440,Yes,2,30,24,No
+35,Research & Development,6393,No,4,17,29,No
+37,Sales,5168,Yes,4,14,3,No
+34,Research & Development,6812,No,1,12,20,No
+30,Sales,6424,No,4,11,8,No
+43,Research & Development,8853,Yes,4,18,27,No
+31,Research & Development,3173,No,3,7,2,No
+39,Research & Development,7998,No,4,15,6,No
+21,Sales,3078,Yes,1,0,23,Yes
+53,Sales,14135,Yes,1,34,14,No
+27,Research & Development,2122,No,3,4,4,No
+44,Research & Development,9202,Yes,3,23,19,No
+29,Research & Development,3847,No,3,6,15,No
+25,Research & Development,1500,No,1,3,21,No
+25,Research & Development,1922,No,3,1,26,No
+48,Research & Development,11132,No,3,26,3,No
+20,Sales,1937,Yes,1,0,10,Yes
+52,Research & Development,9753,Yes,2,29,9,No
+38,Research & Development,7742,No,1,15,4,No
+37,Research & Development,8447,Yes,3,17,24,No
+27,Sales,5084,Yes,2,5,8,No
+33,Research & Development,4352,No,4,10,25,No
+49,Sales,10550,No,2,29,28,No
+56,Sales,14097,No,3,37,11,No
+57,Sales,12073,Yes,4,37,3,No
+44,Research & Development,7201,No,1,20,20,No
+29,Sales,6294,No,2,10,26,No
+21,Research & Development,4375,No,2,0,24,Yes
+42,Sales,6998,Yes,3,21,4,Yes
+41,Sales,4143,Yes,1,17,19,No
+39,Research & Development,6080,No,4,19,5,No
+40,Sales,5485,No,1,15,17,No
+21,Research & Development,2335,Yes,3,0,23,Yes
+34,Human Resources,6879,No,3,13,15,No
+23,Research & Development,2324,No,1,0,19,No
+54,Sales,10900,No,2,33,1,No
+56,Research & Development,11924,Yes,2,33,10,No
+53,Research & Development,10586,No,3,33,17,No
+38,Research & Development,6644,No,4,15,21,No
+52,Sales,10130,No,3,30,27,No
+52,Research & Development,13276,No,1,27,5,No
+32,Sales,6560,No,2,11,11,No
+20,Sales,1778,No,1,1,26,Yes
+54,Research & Development,11104,No,2,35,3,No
+43,Sales,7854,Yes,3,21,17,No
+37,Research & Development,4726,Yes,4,15,9,No
+55,Sales,11983,Yes,4,37,28,No
+58,Sales,12814,Yes,4,40,24,No
+55,Research & Development,13081,No,4,34,18,No
+18,Sales,1988,Yes,3,0,11,Yes
+18,Research & Development,1551,Yes,3,0,17,Yes
+39,Research & Development,5091,No,4,15,21,No
+40,Human Resources,7248,No,3,22,25,No
+28,Research & Development,3540,No,2,4,1,No
+33,Research & Development,4762,No,2,9,17,Yes
+42,Research & Development,9181,Yes,4,19,9,No
+50,Sales,9025,No,1,26,3,No
+50,Human Resources,11331,No,2,27,24,No
+21,Research & Development,2809,No,3,0,18,No
+34,Research & Development,5574,Yes,3,11,7,No
+29,Research & Development,1500,Yes,1,5,9,Yes
+30,Sales,3192,No,3,8,12,No
+52,Research & Development,12070,No,4,31,19,No
+36,Sales,8097,No,2,14,16,Yes
+38,Human Resources,7788,No,1,18,29,No
+60,Research & Development,14335,No,3,39,27,No
+37,Research & Development,6211,Yes,1,15,18,No
+50,Human Resources,9614,Yes,2,27,23,Yes
+59,Research & Development,12904,No,4,40,25,No
+59,Research & Development,14310,No,2,38,3,No
+31,Sales,5991,Yes,1,11,11,No
+35,Research & Development,6699,Yes,4,16,23,No
+19,Research & Development,2106,No,3,0,1,No
+50,Research & Development,11568,No,3,30,20,No
+34,Sales,5408,Yes,1,9,2,Yes
+18,Research & Development,1502,No,3,0,16,Yes
+24,Sales,5679,No,4,4,1,No
+25,Research & Development,3928,Yes,4,4,26,Yes
+21,Sales,3073,No,1,2,7,Yes
+21,Research & Development,4273,Yes,1,0,27,No
+42,Sales,8489,No,3,17,8,No
+28,Research & Development,4354,Yes,4,7,16,Yes
+59,Sales,14343,Yes,4,40,10,No
+42,Research & Development,7936,Yes,1,24,16,Yes
+42,Research & Development,6491,Yes,2,17,19,Yes
+40,Sales,4268,No,3,16,14,No
+45,Research & Development,9844,Yes,1,21,22,No
+51,Research & Development,8342,No,2,29,13,No
+31,Sales,5558,No,1,8,23,No
+44,Research & Development,7103,Yes,2,20,14,No
+42,Research & Development,7205,No,1,21,22,No
+47,Sales,8706,No,3,23,5,No
+50,Research & Development,11500,Yes,4,31,25,No
+50,Research & Development,11355,No,1,29,11,No
+43,Research & Development,11626,No,3,25,21,No
+21,Research & Development,2930,No,3,0,14,No
+52,Sales,13077,No,4,34,14,No
+59,Sales,12142,Yes,1,37,2,Yes
+41,Sales,9236,No,3,21,12,No
+36,Research & Development,5764,Yes,4,11,16,No
+26,Sales,3344,No,3,5,3,No
+37,Sales,7425,No,3,18,6,No
+43,Research & Development,7466,No,1,18,1,No
+51,Sales,10849,No,4,29,24,No
+39,Sales,7742,No,1,17,25,No
+25,Sales,2449,No,4,2,23,No
+25,Human Resources,1611,No,4,0,5,Yes
+40,Research & Development,9557,Yes,3,22,23,No
+44,Research & Development,6344,No,4,21,26,No
+55,Research & Development,11278,No,2,34,2,No
+53,Research & Development,13883,No,2,34,12,No
+42,Sales,4011,No,3,17,24,No
+23,Research & Development,1948,Yes,4,1,2,No
+53,Research & Development,11165,No,3,28,21,No
+41,Sales,6680,No,3,22,25,No
+54,Sales,14298,No,1,31,3,No
+49,Research & Development,8074,No,2,31,21,Yes
+31,Research & Development,5904,No,1,6,21,No
+35,Sales,7169,Yes,1,10,29,No
+35,Sales,6400,No,3,10,3,No
+29,Research & Development,4754,No,3,9,16,Yes
+51,Research & Development,10769,Yes,1,28,13,No
+34,Research & Development,5623,Yes,4,15,27,No
+47,Research & Development,9911,No,4,23,13,No
+41,Sales,7596,No,4,23,15,No
+35,Research & Development,5531,No,3,12,2,No
+47,Sales,10415,No,2,24,8,No
+25,Sales,2563,Yes,3,5,23,No
+42,Research & Development,7943,Yes,1,21,12,No
+24,Sales,3537,No,3,3,24,No
+22,Sales,2010,Yes,2,4,20,Yes
+53,Research & Development,13697,Yes,1,35,12,No
+53,Research & Development,11309,No,1,30,26,No
+47,Research & Development,7401,No,1,24,21,No
+57,Research & Development,12804,Yes,4,37,24,No
+44,Sales,8010,No,2,23,2,No
+22,Sales,1711,No,2,0,27,No
+34,Sales,5672,Yes,2,11,15,Yes
+28,Research & Development,3608,No,4,7,16,No
+49,Research & Development,10657,No,1,25,21,No
+25,Sales,2494,No,1,3,14,No
+43,Research & Development,10678,Yes,3,25,7,No
+54,Research & Development,11687,Yes,4,33,16,No
+25,Sales,5207,No,3,6,29,No
+57,Research & Development,11370,Yes,2,34,28,No
+48,Research & Development,10294,No,4,30,7,No
+19,Research & Development,1500,No,4,0,11,No
+40,Research & Development,8234,No,4,18,14,No
+32,Research & Development,5865,No,3,8,2,No
+48,Research & Development,12603,Yes,2,27,5,No
+26,Sales,6289,No,4,8,12,No
+39,Sales,7840,Yes,3,18,17,No
+38,Sales,7007,Yes,1,17,19,Yes
+39,Sales,8006,Yes,4,18,15,No
+57,Research & Development,13107,No,1,38,25,No
+58,Research & Development,15176,Yes,3,39,14,No
+21,Sales,4473,No,2,3,28,No
+51,Research & Development,9896,No,1,30,1,No
+25,Research & Development,3355,No,4,6,20,No
+24,Research & Development,4421,No,3,1,29,No
+38,Research & Development,8190,No,4,19,24,No
+59,Research & Development,12862,No,2,38,14,No
+40,Sales,8124,No,3,15,24,Yes
+43,Sales,7915,No,4,21,24,No
+50,Research & Development,9724,No,3,27,24,No
+38,Research & Development,6147,Yes,2,15,29,No
+36,Sales,3506,No,1,12,18,No
+47,Research & Development,11657,No,2,29,9,No
+24,Research & Development,1500,Yes,4,1,28,Yes
+55,Research & Development,11898,No,2,36,7,No
+33,Sales,5247,Yes,3,13,26,Yes
+43,Sales,8412,No,3,18,6,No
+60,Research & Development,13338,Yes,3,39,1,No
+50,Sales,10358,No,2,28,23,No
+50,Research & Development,8605,No,4,29,4,No
+53,Research & Development,12195,Yes,2,35,3,No
+23,Sales,1568,No,1,3,29,No
+36,Research & Development,7629,Yes,4,17,28,Yes
+52,Research & Development,11620,Yes,3,31,20,No
+29,Sales,5559,No,1,11,21,No
+31,Research & Development,6912,No,3,7,5,No
+55,Sales,12373,No,2,33,18,No
+51,Research & Development,12455,Yes,4,33,27,No
+28,Research & Development,3511,No,4,3,15,No
+18,Sales,2269,No,1,0,3,Yes
+38,Sales,8699,No,1,18,20,No
+55,Sales,13342,No,3,34,16,No
+41,Research & Development,6259,No,2,19,20,No
+24,Research & Development,4045,No,4,1,12,No

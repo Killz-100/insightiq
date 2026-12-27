@@ -7,6 +7,7 @@ from analytics_ui import analytics_section
 from dashboard import dashboard_section
 from evaluate import evaluate_section
 from forecast import forecast_section
+from labs_ui import attrition_page, fraud_page
 from loader import excel_sheets, load_table
 from mapping import choose_columns, standardize
 from quality import quality_section
@@ -34,7 +35,11 @@ source = ""
 with st.sidebar:
     st.markdown("### 📊 InsightIQ")
     st.caption("AI-powered business intelligence")
+    workspace = st.radio("Workspace", ["📊 Sales intelligence", "👥 HR attrition",
+                                       "🛡️ Fraud detection"], key="workspace")
     st.divider()
+    if "Sales" not in workspace:
+        st.caption("The controls below are for Sales intelligence only.")
     st.info("Public demo: please don't upload confidential data. "
             "InsightIQ does not save uploaded files.")
     st.selectbox("AI provider for your key", ["Gemini", "Groq"], key="provider")
@@ -82,6 +87,9 @@ with st.sidebar:
         st.warning(load_note)
 
 hero()
+if workspace != "📊 Sales intelligence":
+    safe(attrition_page if "HR" in workspace else fraud_page)
+    st.stop()
 if df is None:
     welcome()
     st.stop()

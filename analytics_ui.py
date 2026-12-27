@@ -3,6 +3,7 @@ import plotly.express as px
 import streamlit as st
 
 import analytics as an
+from ml import estimate_clv
 
 NONE = "(none)"
 EXTRA_FIELDS = [
@@ -132,6 +133,28 @@ def _marketing(work, cur):
     st.download_button("Download customer-level RFM table (CSV)",
                        cust.reset_index().to_csv(index=False),
                        file_name="rfm_customers.csv", mime="text/csv")
+
+    with st.expander("Customer lifetime value (estimate)"):
+        margin = st.slider("Assumed profit margin", 5, 80, 20, 5, format="%d%%",
+                           key="clv_margin") / 100
+        try:
+            clv = estimate_clv(cust, margin)
+        except ValueError as error:
+            st.warning(str(error))
+        else:
+            a, b, c = st.columns(3)
+            a.metric("Average CLV", f"{cur}{clv.mean():,.2f}")
+            b.metric("Median CLV", f"{cur}{clv.median():,.2f}")
+            c.metric("Highest CLV", f"{cur}{clv.max():,.2f}")
+            by = clv.groupby(cust["segment"]).mean().rename("clv").reset_index()
+            st.plotly_chart(px.bar(by, x="clv", y="segment", orientation="h",
+                                   title="Average estimated CLV by segment",
+                                   category_orders={"segment": an.SEGMENT_ORDER},
+                                   labels={"clv": "Estimated CLV", "segment": ""}))
+            st.caption("CLV = customer spend x margin / churn, where churn is 1 minus the "
+                       "repeat rate (never below 20%, so the result stays sensible when "
+                       "most customers return). The margin is your assumption, and "
+                       "this is a rule of thumb, not a prediction.")
 
     with st.expander("K-means clustering (optional)"):
         st.caption("Groups customers by recency, log-frequency and log-spend. "

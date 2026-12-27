@@ -9,4 +9,4 @@ textColor = "#e6f4f1"
 toolbarMode = "minimal"
 
 [server]
-maxUploadSize = 50
+maxUploadSize = 200

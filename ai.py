@@ -8,6 +8,7 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
+from charts import CHART_TYPES, chart_columns, default_type, make_chart
 from suggest import describe, suggestions
 
 DEFAULT_MODEL = "gemini-4-hydrogen"
@@ -361,6 +362,17 @@ def ask_section(df, mapping=None):
                 st.warning(item["note"])
             st.code(item["sql"], language="sql")
             st.dataframe(item["result"])
+            if chart_columns(item["result"]):
+                kind = st.radio(
+                    "Chart", CHART_TYPES, horizontal=True, key=f"chart_{item['id']}",
+                    index=CHART_TYPES.index(default_type(item["result"], item["question"])))
+                figure = make_chart(item["result"], kind)
+                if figure is not None:
+                    st.plotly_chart(figure, key=f"fig_{item['id']}")
+                    if len(item["result"]) > (10 if kind == "Pie" else 30):
+                        st.caption("The chart shows only the first rows of the result.")
+                elif kind == "Pie":
+                    st.caption("A pie chart cannot show negative values.")
             if item["answer"]:
                 st.write(item["answer"])
             if item.get("ai"):

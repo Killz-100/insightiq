@@ -23,6 +23,27 @@ CSS = """
     background: #11302e; border: 1px solid #1f5450;
     border-radius: 14px; padding: 18px; height: 100%;
 }
+.card { animation: rise .6s ease both; transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.card:hover, [data-testid="stMetric"]:hover {
+    transform: translateY(-4px); border-color: #2dd4bf;
+    box-shadow: 0 10px 28px rgba(45, 212, 191, .16);
+}
+[data-testid="stMetric"] { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; animation: rise .5s ease both; }
+[data-testid="stPlotlyChart"], [data-testid="stDataFrame"] { animation: rise .65s ease both; }
+[data-baseweb="tab-panel"] { animation: fade .45s ease both; }
+.stButton > button, .stDownloadButton > button { transition: transform .2s ease, box-shadow .2s ease; }
+.stButton > button:hover, .stDownloadButton > button:hover {
+    transform: translateY(-2px); box-shadow: 0 6px 18px rgba(45, 212, 191, .25);
+}
+[data-testid="stAppViewContainer"] {
+    background: radial-gradient(ellipse at 10% 0%, rgba(45,212,191,.09), transparent 45%),
+                radial-gradient(ellipse at 90% 10%, rgba(56,189,248,.08), transparent 45%), #0b1514;
+}
+.hero h1 { background-size: 200% auto !important; animation: shine 6s ease-in-out infinite alternate; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes shine { to { background-position: 200% center; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .card h4 { margin: 0 0 6px 0; color: #2dd4bf; }
 .card p { margin: 0; opacity: .8; font-size: .95rem; }
 </style>
@@ -47,4 +68,4 @@ def welcome():
         col.markdown(f'<div class="card"><h4>{title}</h4><p>{text}</p></div>',
                      unsafe_allow_html=True)
     st.write("")
-    st.info("Upload a file in the sidebar, or click **Try sample data** to explore.")
+    st.info("Upload a file in the sidebar, or click **Load sample dataset** to explore.")

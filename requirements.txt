@@ -5,6 +5,7 @@ openpyxl
 xlrd
 plotly
 scikit-learn
+imbalanced-learn
 statsmodels
 google-genai
 requests
