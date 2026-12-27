@@ -3,6 +3,7 @@ from pathlib import Path
 import streamlit as st
 
 from ai import ask_section, get_api_key
+from analytics_ui import analytics_section
 from dashboard import dashboard_section
 from evaluate import evaluate_section
 from forecast import forecast_section
@@ -91,7 +92,8 @@ def needs_mapping():
             "'Setup & quality' tab.")
 
 tabs = st.tabs(["🧹 Setup & quality", "📊 Dashboard", "📈 Forecast",
-                "💬 Ask AI", "📄 Report", "🧪 Accuracy test"])
+                "🔬 Business analytics", "💬 Ask AI", "📄 Report",
+                "🧪 Accuracy test"])
 
 std = None
 mapping = None
@@ -127,11 +129,16 @@ with tabs[2]:
     else:
         needs_mapping()
 with tabs[3]:
-    safe(ask_section, df, mapping)
+    if std is not None:
+        safe(analytics_section, df, mapping)
+    else:
+        needs_mapping()
 with tabs[4]:
+    safe(ask_section, df, mapping)
+with tabs[5]:
     if std is not None:
         safe(report_section, std, mapping)
     else:
         needs_mapping()
-with tabs[5]:
+with tabs[6]:
     safe(evaluate_section, df, mapping)
