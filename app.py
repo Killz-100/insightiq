@@ -12,7 +12,7 @@ from loader import excel_sheets, load_table
 from mapping import choose_columns, standardize
 from quality import quality_section
 from report import report_section
-from style import apply_style, hero, welcome
+from style import apply_style, hero, side_logo, theme_switch, welcome
 
 st.set_page_config(page_title="InsightIQ", page_icon="📊", layout="wide")
 apply_style()
@@ -33,7 +33,7 @@ df = None
 load_note = ""
 source = ""
 with st.sidebar:
-    st.markdown("### 📊 InsightIQ")
+    side_logo()
     st.caption("AI-powered business intelligence")
     workspace = st.radio("Workspace", ["📊 Sales intelligence", "👥 HR attrition",
                                        "🛡️ Fraud detection"], key="workspace")
@@ -86,6 +86,7 @@ with st.sidebar:
     if load_note:
         st.warning(load_note)
 
+theme_switch()
 hero()
 if workspace != "📊 Sales intelligence":
     safe(attrition_page if "HR" in workspace else fraud_page)

@@ -238,7 +238,7 @@ def _finance(work, cur):
 
     months["Month type"] = months["partial"].map({True: "Partial month", False: "Complete month"})
     fig = px.bar(months, x="month_label", y="revenue", color="Month type",
-                 color_discrete_map={"Complete month": "#2dd4bf", "Partial month": "#64748b"},
+                 color_discrete_map={"Complete month": "#4da6ff", "Partial month": "#64748b"},
                  title="Monthly revenue", labels={"month_label": "Month", "revenue": "Revenue"})
     st.plotly_chart(fig)
     growth = an.growth_summary(months)

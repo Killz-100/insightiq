@@ -1,9 +1,10 @@
 [theme]
 base = "dark"
-primaryColor = "#2dd4bf"
-backgroundColor = "#0b1514"
-secondaryBackgroundColor = "#11302e"
-textColor = "#e6f4f1"
+primaryColor = "#4da6ff"
+backgroundColor = "#060c18"
+secondaryBackgroundColor = "#0c1525"
+textColor = "#d8e8f8"
+chartCategoricalColors = ["#4da6ff", "#ff4d6d", "#00e5a0", "#ffb347"]
 
 [client]
 toolbarMode = "minimal"

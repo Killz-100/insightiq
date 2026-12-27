@@ -47,7 +47,7 @@ def _confusion(m, negative, positive):
     fig = px.imshow([[m["tn"], m["fp"]], [m["fn"], m["tp"]]], text_auto=True,
                     x=[f"Predicted {negative}", f"Predicted {positive}"],
                     y=[f"Actual {negative}", f"Actual {positive}"],
-                    color_continuous_scale=["#11302e", "#2dd4bf"], title="Confusion matrix (test rows)")
+                    color_continuous_scale=["#19283d", "#4da6ff"], title="Confusion matrix (test rows)")
     fig.update_layout(coloraxis_showscale=False)
     return fig
 
