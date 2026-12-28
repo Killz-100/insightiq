@@ -75,6 +75,17 @@ def _scores(m, auc, pr_auc, positive):
                f"{m['baseline']:.1%} accuracy, so read recall and precision first.")
 
 
+def _stability(key, sig, run):
+    with st.expander("How stable are these scores? (5-fold cross-validation)"):
+        st.caption("Trains five times, testing on a different fifth of the data each time, "
+                   "at a threshold of 0.50. A wide gap between lowest and highest means one "
+                   "split cannot be trusted on its own.")
+        table = _trained(key, sig, "Run cross-validation", run)
+        if table is not None:
+            st.dataframe((table * 100).round(1).rename(columns=lambda c: f"{c} %"))
+            st.caption("ROC-AUC is shown on the same 0-100 scale.")
+
+
 def attrition_page():
     st.subheader("👥 HR attrition")
     st.caption("Random Forest that estimates who is likely to leave. Works with the IBM HR "
@@ -104,6 +115,7 @@ def attrition_page():
 
     result = _trained("hr_model", (sig, target), "Train Random Forest",
                       lambda: ml.train_attrition(df, target))
+    _stability("hr_cv", (sig, target), lambda: ml.cross_validate_attrition(df, target))
     if result is None:
         return
     cut = st.slider("Flag an employee when the risk score is at least", 0.05, 0.95, 0.50, 0.05,
@@ -146,6 +158,7 @@ def fraud_page():
 
     result = _trained("fraud_model", (sig, target), "Train fraud model",
                       lambda: ml.train_fraud(df, target))
+    _stability("fraud_cv", (sig, target), lambda: ml.cross_validate_fraud(df, target))
     if result is None:
         return
     balance = pd.DataFrame({

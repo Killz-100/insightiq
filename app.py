@@ -4,6 +4,7 @@ import streamlit as st
 
 from ai import ask_section, get_api_key
 from analytics_ui import analytics_section
+from checks import checks_section
 from dashboard import dashboard_section
 from evaluate import evaluate_section
 from forecast import forecast_section
@@ -125,6 +126,8 @@ with tabs[0]:
     except Exception as error:
         mapping, std = None, None
         st.error(f"Could not prepare this data: {error}")
+    if std is not None:
+        safe(checks_section, len(df), std, unreadable, excluded, mapping["currency"])
     safe(quality_section, df)
 
 with tabs[1]:

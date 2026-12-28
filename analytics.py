@@ -8,7 +8,7 @@ import warnings
 import numpy as np
 import pandas as pd
 
-from mapping import to_number
+from mapping import parse_dates, to_number
 
 SEGMENT_ORDER = ["Champions", "Loyal customers", "Potential loyalists",
                  "New customers", "Need attention", "At risk",
@@ -31,11 +31,10 @@ def _dates(series, dayfirst):
     retry with per-value parsing instead of silently losing those rows."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        parsed = pd.to_datetime(series, errors="coerce", dayfirst=dayfirst)
+        parsed = parse_dates(series, dayfirst=dayfirst)
         lost = parsed.isna() & series.notna()
         if lost.any():
-            retry = pd.to_datetime(series, errors="coerce", dayfirst=dayfirst,
-                                   format="mixed")
+            retry = parse_dates(series, dayfirst=dayfirst, format="mixed")
             if retry.notna().sum() > parsed.notna().sum():
                 parsed = retry
     return parsed

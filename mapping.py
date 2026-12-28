@@ -16,10 +16,22 @@ HINTS = {
 KNOWN = {"order_id", "order_date", "order_status", "category", "price", "customer_state"}
 BAD_WORDS = ("cancel", "unavail", "return", "refund", "fail", "reject", "void")
 
+def parse_dates(series, **options):
+    """pd.to_datetime that copes with mixed time zones. Returns plain (naive) dates."""
+    try:
+        dates = pd.to_datetime(series, errors="coerce", **options)
+        if dates.dtype == object:
+            raise ValueError("mixed time zones")
+    except ValueError:
+        dates = pd.to_datetime(series, errors="coerce", utc=True, **options)
+    if dates.dt.tz is not None:
+        dates = dates.dt.tz_localize(None)
+    return dates
+
 def to_number(series):
     """Turn numbers, or text like '$1,200.50' and '(150.00)', into floats."""
     if pd.api.types.is_numeric_dtype(series):
-        return pd.to_numeric(series, errors="coerce")
+        return pd.to_numeric(series, errors="coerce").replace([float("inf"), float("-inf")], float("nan"))
     text = series.astype(str).str.strip()
     negative = text.str.startswith("(") & text.str.endswith(")")
     text = text.str.replace(r"R\$|[\s$€£₹()]", "", regex=True)
@@ -27,7 +39,7 @@ def to_number(series):
         text = text.str.replace(".", "", regex=False).str.replace(",", ".", regex=False)
     else:                                                  # 1,234.50 style
         text = text.str.replace(",", "", regex=False)
-    values = pd.to_numeric(text, errors="coerce")
+    values = pd.to_numeric(text, errors="coerce").replace([float("inf"), float("-inf")], float("nan"))
     return values.where(~negative, -values)
 
 def _date_columns(df):
@@ -43,7 +55,7 @@ def _date_columns(df):
             continue
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            parsed = pd.to_datetime(sample, errors="coerce")
+            parsed = parse_dates(sample)
         if parsed.notna().mean() > 0.9:
             found.append(col)
     return found
@@ -151,7 +163,7 @@ def standardize(df, m):
     """Rename the chosen columns to the names the dashboard, forecast and report use."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
-        dates = pd.to_datetime(df[m["date"]], errors="coerce", dayfirst=m["dayfirst"])
+        dates = parse_dates(df[m["date"]], dayfirst=m["dayfirst"])
 
     def text(col, default):
         if col:

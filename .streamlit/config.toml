@@ -10,4 +10,4 @@ chartCategoricalColors = ["#4da6ff", "#ff4d6d", "#00e5a0", "#ffb347"]
 toolbarMode = "minimal"
 
 [server]
-maxUploadSize = 200
+maxUploadSize = 50

@@ -3,6 +3,8 @@ import warnings
 import pandas as pd
 import streamlit as st
 
+from mapping import parse_dates
+
 def quality_section(df):
     st.subheader("Data quality")
     a, b, c, d = st.columns(4)
@@ -27,7 +29,7 @@ def quality_section(df):
             continue
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            parsed = pd.to_datetime(sample, errors="coerce")
+            parsed = parse_dates(sample)
         if parsed.notna().mean() > 0.9:
             date_like.append(col)
     if date_like:

@@ -99,6 +99,28 @@ def _score(actual, pred):
                          / np.abs(actual[nonzero])) * 100)
     return mae, mape
 
+def error_band(monthly, run, origins=12, min_train=12):
+    """Typical size of past errors for 1, 2, ... months ahead.
+
+    The chosen model is re-run from several earlier points, each time seeing
+    only the months before that point. Returns the 80th percentile absolute
+    error per step, or None when there is too little history.
+    """
+    errors = [[] for _ in range(HORIZON)]
+    for end in range(max(min_train, len(monthly) - origins), len(monthly)):
+        train, actual = monthly.iloc[:end], monthly.iloc[end:end + HORIZON]
+        future = pd.period_range(train.index[-1] + 1, periods=HORIZON, freq="M")
+        try:
+            pred = np.maximum(run(train, future), 0)
+        except Exception:
+            continue
+        for step, value in enumerate(actual.values):
+            errors[step].append(abs(value - pred[step]))
+    if any(len(e) < 4 for e in errors):
+        return None
+    return np.maximum.accumulate([np.quantile(e, 0.8) for e in errors])
+
+
 def forecast_section(df):
     st.subheader("Forecast")
     if not {"order_date", "price"}.issubset(df.columns):
@@ -131,6 +153,13 @@ def forecast_section(df):
     fig.add_scatter(x=test.index.astype(str), y=backtests[best_name],
                     name="Backtest (best model)", mode="lines",
                     line=dict(dash="dot"))
+    band = error_band(monthly, models[best_name])
+    if band is not None:
+        months = [str(p) for p in future]
+        fig.add_scatter(x=months + months[::-1],
+                        y=list(forecast + band) + list(np.maximum(forecast - band, 0))[::-1],
+                        fill="toself", fillcolor="rgba(255,179,71,.18)",
+                        line=dict(width=0), name="Typical error range", hoverinfo="skip")
     fig.add_scatter(x=[str(p) for p in future], y=forecast,
                     name="Forecast", mode="lines+markers", line=dict(dash="dash"))
     fig.update_layout(title=f"Monthly total: actual and next {HORIZON} months",
@@ -140,6 +169,17 @@ def forecast_section(df):
     a, b = st.columns(2)
     a.metric("Best model", best_name)
     b.metric("Backtest error (MAPE)", f"{best['MAPE %']:.1f}%")
+
+    if band is not None:
+        st.markdown("**Forecast with typical error range**")
+        st.dataframe(pd.DataFrame({
+            "Month": [str(p) for p in future], "Low": np.maximum(forecast - band, 0).round(0),
+            "Forecast": forecast.round(0), "High": (forecast + band).round(0)}), hide_index=True)
+        st.caption("The range is based on how far this model missed when re-run on earlier "
+                   "months (80th percentile of the errors). It is a guide, not a guarantee, "
+                   "and is probably optimistic because the model was picked using recent months.")
+    else:
+        st.caption("Too little history to estimate an error range.")
 
     table = pd.DataFrame(results).sort_values("MAE")
     table["MAE"] = table["MAE"].round(0)
@@ -151,5 +191,5 @@ def forecast_section(df):
     if len(monthly) < HOLDOUT + 24:
         st.caption(f"Seasonal models need at least {HOLDOUT + 24} months of "
                    f"data and this file has {len(monthly)}, so they were skipped.")
-    st.caption("No confidence intervals are shown. With a short history the "
-               "choice of model is noisy, so treat forecasts as a rough guide.")
+    st.caption("With a short history the choice of model is noisy, so treat "
+               "forecasts as a rough guide.")
